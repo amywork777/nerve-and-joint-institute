@@ -21,39 +21,8 @@ export default function ContactPage() {
 
       <section className="bg-white py-20 px-6">
         <div className="mx-auto max-w-4xl">
-          {/* Maps + Addresses */}
-          <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
-            {t("contact.office.locations")}
-          </h3>
-          <div className="grid gap-8 md:grid-cols-2">
-            {locations.map((location) => (
-              <div key={location.slug}>
-                <h4 className="text-base font-semibold text-slate-800 font-sans mb-3">
-                  {t(location.nameKey as TranslationKey)}
-                </h4>
-                <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                  <iframe
-                    title={`Nerve and Joint Institute — ${location.cityStateZip}`}
-                    src={`https://maps.google.com/maps?q=${location.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-                <p className="text-sm text-muted leading-relaxed">
-                  {location.street}
-                  <br />
-                  {location.cityStateZip}
-                </p>
-              </div>
-            ))}
-          </div>
-
           {/* Contact Info + Hours */}
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
+          <div className="grid gap-12 md:grid-cols-2">
             <div>
               <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
                 {t("contact.office.info")}
@@ -97,6 +66,37 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
+          </div>
+
+          {/* Maps + Addresses */}
+          <h3 className="mt-16 text-lg font-semibold text-slate-800 font-sans mb-3">
+            {t("contact.office.locations")}
+          </h3>
+          <div className="grid gap-8 md:grid-cols-2">
+            {locations.map((location) => (
+              <div key={location.slug}>
+                <h4 className="text-base font-semibold text-slate-800 font-sans mb-3">
+                  {t(location.nameKey as TranslationKey)}
+                </h4>
+                <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
+                  <iframe
+                    title={`Nerve and Joint Institute — ${location.cityStateZip}`}
+                    src={`https://maps.google.com/maps?q=${location.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <p className="text-sm text-muted leading-relaxed">
+                  {location.street}
+                  <br />
+                  {location.cityStateZip}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
