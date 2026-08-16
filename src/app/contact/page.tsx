@@ -1,6 +1,8 @@
 "use client";
 
 import { useLanguage } from "@/lib/language-context";
+import { locations } from "@/lib/locations";
+import type { TranslationKey } from "@/lib/translations";
 
 export default function ContactPage() {
   const { t } = useLanguage();
@@ -18,33 +20,40 @@ export default function ContactPage() {
       </section>
 
       <section className="bg-white py-20 px-6">
-        <div className="mx-auto max-w-4xl grid gap-12 md:grid-cols-2">
-          {/* Map + Address */}
-          <div>
-            <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
-              {t("contact.office.location")}
-            </h3>
-            <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
-              <iframe
-                title="Nerve and Joint Institute Location"
-                src="https://maps.google.com/maps?q=1001+Nut+Tree+Rd+Suite+110,+Vacaville,+CA+95687&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <p className="text-sm text-muted leading-relaxed">
-              1001 Nut Tree Road, Suite 110
-              <br />
-              Vacaville, CA 95687
-            </p>
+        <div className="mx-auto max-w-4xl">
+          {/* Maps + Addresses */}
+          <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
+            {t("contact.office.locations")}
+          </h3>
+          <div className="grid gap-8 md:grid-cols-2">
+            {locations.map((location) => (
+              <div key={location.slug}>
+                <h4 className="text-base font-semibold text-slate-800 font-sans mb-3">
+                  {t(location.nameKey as TranslationKey)}
+                </h4>
+                <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
+                  <iframe
+                    title={`Nerve and Joint Institute — ${location.cityStateZip}`}
+                    src={`https://maps.google.com/maps?q=${location.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <p className="text-sm text-muted leading-relaxed">
+                  {location.street}
+                  <br />
+                  {location.cityStateZip}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Contact Info + Hours */}
-          <div className="space-y-8">
+          <div className="mt-12 grid gap-12 md:grid-cols-2">
             <div>
               <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
                 {t("contact.office.info")}

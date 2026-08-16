@@ -268,8 +268,8 @@ export const translations = {
   },
   "resources.faq2.q": { en: "Where are you located?", es: "¿Dónde están ubicados?" },
   "resources.faq2.a": {
-    en: "We are located at 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687.",
-    es: "Estamos ubicados en 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687.",
+    en: "We have two locations: 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687 and 841 Sterling Parkway, Lincoln, CA 95648-7324.",
+    es: "Tenemos dos ubicaciones: 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687 y 841 Sterling Parkway, Lincoln, CA 95648-7324.",
   },
   "resources.faq3.q": { en: "Do you accept workers' compensation cases?", es: "¿Aceptan casos de compensación laboral?" },
   "resources.faq3.a": {
@@ -355,6 +355,7 @@ export const translations = {
 
   // Contact – sidebar
   "contact.office.location": { en: "Office Location", es: "Ubicación de la Oficina" },
+  "contact.office.locations": { en: "Our Locations", es: "Nuestras Ubicaciones" },
   "contact.office.info": { en: "Contact Information", es: "Información de Contacto" },
   "contact.office.hours": { en: "Office Hours", es: "Horario de Oficina" },
   "contact.office.monFri": { en: "Monday \u2013 Friday", es: "Lunes \u2013 Viernes" },
@@ -362,6 +363,10 @@ export const translations = {
   "contact.office.sun": { en: "Sunday", es: "Domingo" },
   "contact.office.byAppt": { en: "By Appointment", es: "Con Cita" },
   "contact.office.closed": { en: "Closed", es: "Cerrado" },
+
+  // Contact – locations
+  "location.vacaville": { en: "Vacaville Office", es: "Oficina de Vacaville" },
+  "location.lincoln": { en: "Lincoln Office", es: "Oficina de Lincoln" },
 
   // ── Conditions We Treat ─────────────────────────────────
   "conditions.section.title": { en: "Conditions We Treat", es: "Condiciones que Tratamos" },

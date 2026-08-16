@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/lib/language-context";
+import { locations } from "@/lib/locations";
+import type { TranslationKey } from "@/lib/translations";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -19,11 +21,19 @@ export default function Footer() {
             height={140}
             className="mb-4 invert"
           />
-          <p className="text-sm leading-relaxed">
-            1001 Nut Tree Road, Suite 110
-            <br />
-            Vacaville, CA 95687
-          </p>
+          <div className="space-y-3">
+            {locations.map((location) => (
+              <p key={location.slug} className="text-sm leading-relaxed">
+                <span className="font-semibold text-white">
+                  {t(location.nameKey as TranslationKey)}
+                </span>
+                <br />
+                {location.street}
+                <br />
+                {location.cityStateZip}
+              </p>
+            ))}
+          </div>
           <p className="mt-3 text-sm">
             Phone: (916) 741-0848
             <br />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/language-context";
 import { conditions } from "@/lib/conditions";
+import { locations } from "@/lib/locations";
 import type { TranslationKey } from "@/lib/translations";
 
 export default function Home() {
@@ -41,9 +42,16 @@ export default function Home() {
               {t("home.hero.learnMore")}
             </Link>
           </div>
-          <p className="mt-10 text-sm text-white/70">
-            1001 Nut Tree Road, Suite 110, Vacaville, CA 95687
-          </p>
+          <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            {locations.map((location) => (
+              <p key={location.slug}>
+                <span className="font-semibold text-white/90">
+                  {t(location.nameKey as TranslationKey)}:
+                </span>{" "}
+                {location.street}, {location.cityStateZip}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
