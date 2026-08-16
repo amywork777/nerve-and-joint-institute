@@ -1,7 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/lib/language-context";
-import { locations } from "@/lib/locations";
+import {
+  cityStateZip,
+  directionsUrl,
+  locations,
+  mapEmbedUrl,
+} from "@/lib/locations";
+import { practice } from "@/lib/site";
 import type { TranslationKey } from "@/lib/translations";
 
 export default function ContactPage() {
@@ -30,17 +36,41 @@ export default function ContactPage() {
               <ul className="space-y-2 text-sm text-muted">
                 <li>
                   <span className="font-medium text-slate-700">Phone:</span>{" "}
-                  <a href="tel:9167410848" className="hover:text-teal">(916) 741-0848</a>
+                  <a href={practice.phoneHref} className="hover:text-teal">
+                    {practice.phone}
+                  </a>
                 </li>
                 <li>
                   <span className="font-medium text-slate-700">Fax:</span>{" "}
-                  800-268-8044
+                  {practice.fax}
                 </li>
                 <li>
                   <span className="font-medium text-slate-700">Email:</span>{" "}
-                  <a href="mailto:info@nerveandjoint.com" className="hover:text-teal">info@nerveandjoint.com</a>
+                  <a href={practice.emailHref} className="hover:text-teal">
+                    {practice.email}
+                  </a>
                 </li>
               </ul>
+              <a
+                href={practice.phoneHref}
+                className="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
+              >
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
+                  />
+                </svg>
+                {t("contact.cta.call")} {practice.phone}
+              </a>
             </div>
 
             <div>
@@ -80,8 +110,8 @@ export default function ContactPage() {
                 </h4>
                 <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
                   <iframe
-                    title={`Nerve and Joint Institute — ${location.cityStateZip}`}
-                    src={`https://maps.google.com/maps?q=${location.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                    title={`${practice.name} — ${cityStateZip(location)}`}
+                    src={mapEmbedUrl(location)}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -93,8 +123,17 @@ export default function ContactPage() {
                 <p className="text-sm text-muted leading-relaxed">
                   {location.street}
                   <br />
-                  {location.cityStateZip}
+                  {cityStateZip(location)}
                 </p>
+                <a
+                  href={directionsUrl(location)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:text-teal-dark transition-colors"
+                >
+                  {t("contact.office.directions")}
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
             ))}
           </div>

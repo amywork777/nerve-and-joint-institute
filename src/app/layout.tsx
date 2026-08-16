@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import Providers from "@/components/Providers";
+import { siteSchema } from "@/lib/structured-data";
+import { ogImage, practice, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,9 +19,46 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Nerve and Joint Institute | Advanced Nerve & Joint Care",
-  description:
-    "Nerve and Joint Institute offers expert diagnosis and treatment for nerve and joint conditions including neuropathy, carpal tunnel, arthritis, and chronic pain.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${practice.name} | Nerve & Joint Care in Vacaville and Lincoln, CA`,
+    template: `%s | ${practice.name}`,
+  },
+  description: practice.description,
+  applicationName: practice.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: practice.name,
+    locale: "en_US",
+    url: SITE_URL,
+    title: `${practice.name} | Nerve & Joint Care in Vacaville and Lincoln, CA`,
+    description: practice.description,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${practice.name} | Nerve & Joint Care in Vacaville and Lincoln, CA`,
+    description: practice.description,
+    images: [ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1B3A5C",
 };
 
 export default function RootLayout({
@@ -29,9 +69,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="antialiased">
+        <JsonLd data={siteSchema()} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-teal focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Providers>
           <Header />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
         </Providers>
       </body>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/language-context";
 import { conditions } from "@/lib/conditions";
-import { locations } from "@/lib/locations";
+import { cityStateZip, locations } from "@/lib/locations";
 import type { TranslationKey } from "@/lib/translations";
 
 export default function Home() {
@@ -48,7 +48,7 @@ export default function Home() {
                 <span className="font-semibold text-white/90">
                   {t(location.nameKey as TranslationKey)}:
                 </span>{" "}
-                {location.street}, {location.cityStateZip}
+                {location.street}, {cityStateZip(location)}
               </p>
             ))}
           </div>

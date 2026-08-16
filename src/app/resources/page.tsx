@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/lib/language-context";
+import { faqs } from "@/lib/faqs";
+import type { TranslationKey } from "@/lib/translations";
 
 export default function ResourcesPage() {
   const { t } = useLanguage();
@@ -22,15 +24,6 @@ export default function ResourcesPage() {
     "insurance.aetna" as const,
     "insurance.workers" as const,
     "insurance.pi" as const,
-  ];
-
-  const faqs = [
-    { qKey: "resources.faq1.q" as const, aKey: "resources.faq1.a" as const },
-    { qKey: "resources.faq2.q" as const, aKey: "resources.faq2.a" as const },
-    { qKey: "resources.faq3.q" as const, aKey: "resources.faq3.a" as const },
-    { qKey: "resources.faq4.q" as const, aKey: "resources.faq4.a" as const },
-    { qKey: "resources.faq5.q" as const, aKey: "resources.faq5.a" as const },
-    { qKey: "resources.faq6.q" as const, aKey: "resources.faq6.a" as const },
   ];
 
   return (
@@ -125,7 +118,7 @@ export default function ResourcesPage() {
                 className="group rounded-xl border border-slate-200 overflow-hidden"
               >
                 <summary className="flex cursor-pointer items-center justify-between px-6 py-5 font-medium text-slate-800 hover:bg-slate-50 transition-colors font-sans text-sm">
-                  {t(faq.qKey)}
+                  {t(faq.qKey as TranslationKey)}
                   <svg
                     className="w-5 h-5 text-muted shrink-0 transition-transform group-open:rotate-180"
                     fill="none"
@@ -141,7 +134,7 @@ export default function ResourcesPage() {
                   </svg>
                 </summary>
                 <div className="px-6 pb-5 text-sm text-muted leading-relaxed">
-                  {t(faq.aKey)}
+                  {t(faq.aKey as TranslationKey)}
                 </div>
               </details>
             ))}

@@ -364,6 +364,9 @@ export const translations = {
   "contact.office.byAppt": { en: "By Appointment", es: "Con Cita" },
   "contact.office.closed": { en: "Closed", es: "Cerrado" },
 
+  "contact.office.directions": { en: "Get Directions", es: "Cómo Llegar" },
+  "contact.cta.call": { en: "Call", es: "Llame al" },
+
   // Contact – locations
   "location.vacaville": { en: "Vacaville Office", es: "Oficina de Vacaville" },
   "location.lincoln": { en: "Lincoln Office", es: "Oficina de Lincoln" },

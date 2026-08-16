@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/lib/language-context";
-import { locations } from "@/lib/locations";
+import { cityStateZip, directionsUrl, locations } from "@/lib/locations";
+import { practice } from "@/lib/site";
 import type { TranslationKey } from "@/lib/translations";
 
 export default function Footer() {
@@ -30,16 +31,31 @@ export default function Footer() {
                 <br />
                 {location.street}
                 <br />
-                {location.cityStateZip}
+                {cityStateZip(location)}
+                <br />
+                <a
+                  href={directionsUrl(location)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-light/80 underline underline-offset-2 hover:text-white transition-colors"
+                >
+                  {t("contact.office.directions")}
+                </a>
               </p>
             ))}
           </div>
           <p className="mt-3 text-sm">
-            Phone: (916) 741-0848
+            Phone:{" "}
+            <a href={practice.phoneHref} className="hover:text-white transition-colors">
+              {practice.phone}
+            </a>
             <br />
-            Fax: 800-268-8044
+            Fax: {practice.fax}
             <br />
-            Email: info@nerveandjoint.com
+            Email:{" "}
+            <a href={practice.emailHref} className="hover:text-white transition-colors">
+              {practice.email}
+            </a>
           </p>
         </div>
 
