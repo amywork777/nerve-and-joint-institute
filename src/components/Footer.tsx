@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { cityStateZip, directionsUrl, locations } from "@/lib/locations";
 import { practice } from "@/lib/site";
@@ -66,36 +66,36 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link
+              <LocaleLink
                 href="/about"
                 className="hover:text-teal-light transition-colors"
               >
                 {t("footer.aboutServices")}
-              </Link>
+              </LocaleLink>
             </li>
             <li>
-              <Link
+              <LocaleLink
                 href="/about#conditions"
                 className="hover:text-teal-light transition-colors"
               >
                 {t("footer.conditions")}
-              </Link>
+              </LocaleLink>
             </li>
             <li>
-              <Link
+              <LocaleLink
                 href="/resources"
                 className="hover:text-teal-light transition-colors"
               >
                 {t("footer.resources")}
-              </Link>
+              </LocaleLink>
             </li>
             <li>
-              <Link
+              <LocaleLink
                 href="/contact"
                 className="hover:text-teal-light transition-colors"
               >
                 {t("footer.contactUs")}
-              </Link>
+              </LocaleLink>
             </li>
           </ul>
         </div>

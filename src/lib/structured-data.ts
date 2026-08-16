@@ -15,11 +15,21 @@ import {
   type Location,
 } from "./locations";
 import { officeHours, physician, practice, services, SITE_URL } from "./site";
-import { translations, type TranslationKey } from "./translations";
+import {
+  translations,
+  type Language,
+  type TranslationKey,
+} from "./translations";
+import { localizedPath } from "./i18n";
 
-/** English copy, for machine consumers. The UI still translates at runtime. */
+/** Copy in a given locale, for machine consumers. */
+function t(key: string, language: Language = "en"): string {
+  return translations[key as TranslationKey][language];
+}
+
+/** Shorthand for the English default used by the site-wide graph. */
 function en(key: string): string {
-  return translations[key as TranslationKey].en;
+  return t(key);
 }
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -153,26 +163,34 @@ export function siteSchema() {
 /** Drives the "People also ask" style FAQ rich result on /resources. */
 export function faqSchema(
   faqKeys: ReadonlyArray<{ qKey: string; aKey: string }>,
+  language: Language = "en",
 ) {
+  const path = localizedPath("/resources", language);
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE_URL}/resources#faq`,
+    "@id": `${SITE_URL}${path}#faq`,
+    inLanguage: language,
     mainEntity: faqKeys.map(({ qKey, aKey }) => ({
       "@type": "Question",
-      name: en(qKey),
+      name: t(qKey, language),
       acceptedAnswer: {
         "@type": "Answer",
-        text: en(aKey),
+        text: t(aKey, language),
       },
     })),
   };
 }
 
 /** Condition detail pages: the medical topic plus its breadcrumb trail. */
-export function conditionSchema(condition: Condition) {
-  const url = `${SITE_URL}/conditions/${condition.slug}`;
-  const name = en(condition.titleKey);
+export function conditionSchema(
+  condition: Condition,
+  language: Language = "en",
+) {
+  const path = localizedPath(`/conditions/${condition.slug}`, language);
+  const url = `${SITE_URL}${path}`;
+  const name = t(condition.titleKey, language);
+  const isEs = language === "es";
 
   return {
     "@context": "https://schema.org",
@@ -182,29 +200,35 @@ export function conditionSchema(condition: Condition) {
         "@id": url,
         url,
         name: `${name} | ${practice.name}`,
-        description: en(condition.shortDescKey),
-        inLanguage: "en",
+        description: t(condition.shortDescKey, language),
+        inLanguage: language,
         isPartOf: { "@id": WEBSITE_ID },
         about: {
           "@type": "MedicalCondition",
           name,
-          description: en(condition.overviewKey),
+          description: t(condition.overviewKey, language),
           possibleTreatment: {
             "@type": "MedicalTherapy",
-            name: `Treatment for ${name}`,
-            description: en(condition.treatmentKey),
+            name: isEs ? `Tratamiento para ${name}` : `Treatment for ${name}`,
+            description: t(condition.treatmentKey, language),
           },
         },
         mainContentOfPage: {
           "@type": "WebPageElement",
-          text: en(condition.overviewKey),
+          text: t(condition.overviewKey, language),
         },
         reviewedBy: { "@id": PHYSICIAN_ID },
         provider: { "@id": ORG_ID },
       },
       breadcrumbSchema([
-        { name: "Home", url: SITE_URL },
-        { name: "Conditions We Treat", url: `${SITE_URL}/about#conditions` },
+        {
+          name: isEs ? "Inicio" : "Home",
+          url: `${SITE_URL}${localizedPath("/", language)}`,
+        },
+        {
+          name: t("conditions.section.title", language),
+          url: `${SITE_URL}${localizedPath("/about#conditions", language)}`,
+        },
         { name, url },
       ]),
     ],

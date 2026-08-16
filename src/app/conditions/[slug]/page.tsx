@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { useParams } from "next/navigation";
 import { useLanguage } from "@/lib/language-context";
 import { conditions, getConditionBySlug } from "@/lib/conditions";
@@ -18,12 +18,12 @@ export default function ConditionPage() {
         <h1 className="text-2xl font-bold text-slate-800">
           Condition not found
         </h1>
-        <Link
+        <LocaleLink
           href="/about#conditions"
           className="mt-4 inline-block text-teal hover:text-teal-dark transition-colors font-semibold"
         >
           &larr; {t("conditions.detail.back" as TranslationKey)}
-        </Link>
+        </LocaleLink>
       </div>
     );
   }
@@ -63,7 +63,7 @@ export default function ConditionPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-teal-dark/90 to-teal/80" />
         <div className="relative py-20 md:py-28 px-6">
           <div className="mx-auto max-w-4xl">
-            <Link
+            <LocaleLink
               href="/about#conditions"
               className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-6"
             >
@@ -81,7 +81,7 @@ export default function ConditionPage() {
                 />
               </svg>
               {t("conditions.detail.back" as TranslationKey)}
-            </Link>
+            </LocaleLink>
             <h1 className="text-3xl md:text-5xl font-bold">
               {t(condition.titleKey as TranslationKey)}
             </h1>
@@ -123,12 +123,12 @@ export default function ConditionPage() {
             {t("conditions.detail.cta.subtitle" as TranslationKey)}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <LocaleLink
               href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
             >
               {t("nav.schedule")}
-            </Link>
+            </LocaleLink>
             <a
               href="tel:9167410848"
               className="inline-flex items-center justify-center rounded-md border-2 border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
@@ -147,7 +147,7 @@ export default function ConditionPage() {
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {related.map((c) => (
-              <Link
+              <LocaleLink
                 key={c.slug}
                 href={`/conditions/${c.slug}`}
                 className="rounded-xl bg-white p-6 shadow-sm hover:shadow-md transition-shadow group"
@@ -158,7 +158,7 @@ export default function ConditionPage() {
                 <p className="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
                   {t(c.shortDescKey as TranslationKey)}
                 </p>
-              </Link>
+              </LocaleLink>
             ))}
           </div>
         </div>

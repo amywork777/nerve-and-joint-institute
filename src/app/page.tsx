@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { conditions } from "@/lib/conditions";
 import { cityStateZip, locations } from "@/lib/locations";
@@ -29,18 +29,18 @@ export default function Home() {
             {t("home.hero.subtitle")}
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <Link
+            <LocaleLink
               href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
             >
               {t("nav.schedule")}
-            </Link>
-            <Link
+            </LocaleLink>
+            <LocaleLink
               href="/about"
               className="inline-flex items-center justify-center rounded-md border-2 border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
               {t("home.hero.learnMore")}
-            </Link>
+            </LocaleLink>
           </div>
           <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
             {locations.map((location) => (
@@ -105,7 +105,7 @@ export default function Home() {
               { titleKey: "service.botox.title" as const, descKey: "service.botox.desc" as const },
               { titleKey: "service.rehab.title" as const, descKey: "service.rehab.desc" as const },
             ]).map((service) => (
-              <Link
+              <LocaleLink
                 key={service.titleKey}
                 href="/about#services"
                 className="rounded-xl bg-white p-8 text-left shadow-sm hover:shadow-md transition-shadow group"
@@ -116,7 +116,7 @@ export default function Home() {
                 <p className="mt-2 text-sm text-muted leading-relaxed">
                   {t(service.descKey)}
                 </p>
-              </Link>
+              </LocaleLink>
             ))}
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function Home() {
           </p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {conditions.slice(0, 4).map((condition) => (
-              <Link
+              <LocaleLink
                 key={condition.slug}
                 href={`/conditions/${condition.slug}`}
                 className="rounded-xl bg-white text-left shadow-sm hover:shadow-md transition-all group overflow-hidden"
@@ -162,10 +162,10 @@ export default function Home() {
                     </svg>
                   </span>
                 </div>
-              </Link>
+              </LocaleLink>
             ))}
           </div>
-          <Link
+          <LocaleLink
             href="/about#conditions"
             className="mt-8 inline-flex items-center gap-2 text-teal font-semibold hover:text-teal-dark transition-colors"
           >
@@ -173,7 +173,7 @@ export default function Home() {
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
-          </Link>
+          </LocaleLink>
         </div>
       </section>
 
@@ -207,7 +207,7 @@ export default function Home() {
             <p className="mt-6 text-muted leading-relaxed">
               {t("home.doctor.bio")}
             </p>
-            <Link
+            <LocaleLink
               href="/about"
               className="mt-8 inline-flex items-center gap-2 text-teal font-semibold hover:text-teal-dark transition-colors"
             >
@@ -215,7 +215,7 @@ export default function Home() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
-            </Link>
+            </LocaleLink>
           </div>
         </div>
       </section>
@@ -264,12 +264,12 @@ export default function Home() {
             {t("home.cta.subtitle")}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <LocaleLink
               href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
             >
               {t("nav.schedule")}
-            </Link>
+            </LocaleLink>
             <a
               href="tel:9167410848"
               className="inline-flex items-center justify-center rounded-md border-2 border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"

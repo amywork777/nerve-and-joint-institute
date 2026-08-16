@@ -68,6 +68,16 @@ ${faqs.map((f) => `### ${en(f.qKey)}\n\n${en(f.aKey)}`).join("\n\n")}
 - [About & Services](${SITE_URL}/about)
 - [Patient Resources & FAQs](${SITE_URL}/resources)
 - [Contact & Locations](${SITE_URL}/contact)
+
+## Spanish / Español
+
+The full site is available in Spanish under /es — same content, same two
+locations. Staff can assist patients in Spanish.
+
+- [Inicio](${SITE_URL}/es)
+- [Acerca de y Servicios](${SITE_URL}/es/about)
+- [Recursos para Pacientes](${SITE_URL}/es/resources)
+- [Contacto y Ubicaciones](${SITE_URL}/es/contact)
 `;
 
   return new Response(body, {

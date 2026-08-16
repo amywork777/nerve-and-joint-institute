@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { useState } from "react";
 import { useLanguage } from "@/lib/language-context";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { language, setLanguage, t } = useLanguage();
+  const { language, alternate, t } = useLanguage();
 
   const navLinks = [
     { href: "/about", label: t("nav.about") },
@@ -18,7 +19,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-3">
+        <LocaleLink href="/" className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-wide.svg"
@@ -26,45 +27,47 @@ export default function Header() {
             width={160}
             height={44}
           />
-        </Link>
+        </LocaleLink>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <Link
+            <LocaleLink
               key={link.href}
               href={link.href}
               className="text-sm font-medium text-slate-600 hover:text-teal transition-colors"
             >
               {link.label}
-            </Link>
+            </LocaleLink>
           ))}
 
-          <button
-            onClick={() => setLanguage(language === "en" ? "es" : "en")}
+          <Link
+            href={alternate.href}
+            hrefLang={alternate.language}
             className="flex items-center gap-1.5 rounded-md border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
             aria-label={language === "en" ? "Cambiar a español" : "Switch to English"}
           >
             {language === "en" ? "🇲🇽 ES" : "🇺🇸 EN"}
-          </button>
+          </Link>
 
-          <Link
+          <LocaleLink
             href="/contact"
             className="rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
           >
             {t("nav.schedule")}
-          </Link>
+          </LocaleLink>
         </nav>
 
         {/* Mobile: language toggle + hamburger */}
         <div className="md:hidden flex items-center gap-3">
-          <button
-            onClick={() => setLanguage(language === "en" ? "es" : "en")}
+          <Link
+            href={alternate.href}
+            hrefLang={alternate.language}
             className="flex items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
             aria-label={language === "en" ? "Cambiar a español" : "Switch to English"}
           >
             {language === "en" ? "🇲🇽 ES" : "🇺🇸 EN"}
-          </button>
+          </Link>
 
           <button
             className="flex flex-col gap-1.5"
@@ -94,23 +97,23 @@ export default function Header() {
       {mobileOpen && (
         <nav className="md:hidden border-t bg-white px-6 pb-4">
           {navLinks.map((link) => (
-            <Link
+            <LocaleLink
               key={link.href}
               href={link.href}
               className="block py-3 text-sm font-medium text-slate-600 hover:text-teal"
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
-            </Link>
+            </LocaleLink>
           ))}
 
-          <Link
+          <LocaleLink
             href="/contact"
             className="mt-2 block rounded-md bg-gold px-5 py-2.5 text-center text-sm font-semibold text-white"
             onClick={() => setMobileOpen(false)}
           >
             {t("nav.schedule")}
-          </Link>
+          </LocaleLink>
         </nav>
       )}
     </header>

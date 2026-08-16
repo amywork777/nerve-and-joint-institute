@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { conditions as conditionData } from "@/lib/conditions";
 import type { TranslationKey } from "@/lib/translations";
@@ -209,7 +209,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {conditionData.map((condition) => (
-              <Link
+              <LocaleLink
                 key={condition.slug}
                 href={`/conditions/${condition.slug}`}
                 className="rounded-xl bg-white shadow-sm hover:shadow-md transition-all group overflow-hidden"
@@ -238,7 +238,7 @@ export default function AboutPage() {
                     </svg>
                   </span>
                 </div>
-              </Link>
+              </LocaleLink>
             ))}
           </div>
         </div>

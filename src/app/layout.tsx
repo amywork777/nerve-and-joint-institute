@@ -7,6 +7,10 @@ import JsonLd from "@/components/JsonLd";
 import Providers from "@/components/Providers";
 import { siteSchema } from "@/lib/structured-data";
 import { ogImage, practice, SITE_URL } from "@/lib/site";
+import { languageAlternates } from "@/lib/i18n";
+import { openGraphLocale, pageMeta } from "@/lib/page-meta";
+
+const home = pageMeta.home.en;
 
 const inter = Inter({
   variable: "--font-inter",
@@ -21,27 +25,26 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${practice.name} | Nerve & Joint Care in Vacaville and Lincoln, CA`,
+    default: home.title,
     template: `%s | ${practice.name}`,
   },
-  description: practice.description,
+  description: home.description,
   applicationName: practice.name,
-  alternates: {
-    canonical: "/",
-  },
+  alternates: languageAlternates("/", "en"),
   openGraph: {
     type: "website",
     siteName: practice.name,
-    locale: "en_US",
+    locale: openGraphLocale.en,
+    alternateLocale: [openGraphLocale.es],
     url: SITE_URL,
-    title: `${practice.name} | Nerve & Joint Care in Vacaville and Lincoln, CA`,
-    description: practice.description,
+    title: home.title,
+    description: home.description,
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${practice.name} | Nerve & Joint Care in Vacaville and Lincoln, CA`,
-    description: practice.description,
+    title: home.title,
+    description: home.description,
     images: [ogImage],
   },
   robots: {

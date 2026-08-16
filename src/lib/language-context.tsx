@@ -1,46 +1,48 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { languageFromPathname, localizedPath } from "./i18n";
 import { translations, type TranslationKey, type Language } from "./translations";
 
 interface LanguageContextValue {
   language: Language;
-  setLanguage: (lang: Language) => void;
+  /** The other locale, and the URL that switches to it. */
+  alternate: { language: Language; href: string };
+  /** Prefixes an app path with the current locale. */
+  href: (path: string) => string;
   t: (key: TranslationKey) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = "nji-lang";
-
+/**
+ * Language is derived from the route (/ = English, /es = Spanish) rather than
+ * held in client state. That is what makes both versions server-rendered and
+ * separately indexable — a localStorage toggle is invisible to crawlers.
+ */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+  const pathname = usePathname() ?? "/";
+  const language = languageFromPathname(pathname);
 
-  // Hydrate from localStorage on mount
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "es" || stored === "en") {
-      setLanguageState(stored);
-    }
-  }, []);
+  const value = useMemo<LanguageContextValue>(() => {
+    const other: Language = language === "en" ? "es" : "en";
+    return {
+      language,
+      alternate: { language: other, href: localizedPath(pathname, other) },
+      href: (path: string) => localizedPath(path, language),
+      t: (key: TranslationKey) => translations[key][language],
+    };
+  }, [language, pathname]);
 
-  // Keep <html lang> truthful so screen readers pick the right pronunciation.
+  // Keep <html lang> truthful for screen readers on the client. Crawlers key
+  // off the server-rendered hreflang tags, which are already correct.
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
-  const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem(STORAGE_KEY, lang);
-  }, []);
-
-  const t = useCallback(
-    (key: TranslationKey): string => translations[key][language],
-    [language],
-  );
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

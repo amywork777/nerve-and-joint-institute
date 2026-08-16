@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { faqs } from "@/lib/faqs";
 import type { TranslationKey } from "@/lib/translations";
@@ -92,12 +92,12 @@ export default function ResourcesPage() {
           </div>
           <p className="mt-8 text-center text-sm text-muted">
             {t("resources.insurance.notListed")}{" "}
-            <Link
+            <LocaleLink
               href="/contact"
               className="text-teal font-medium hover:underline"
             >
               {t("resources.insurance.contactUs")}
-            </Link>{" "}
+            </LocaleLink>{" "}
             {t("resources.insurance.verify")}
           </p>
         </div>
@@ -151,12 +151,12 @@ export default function ResourcesPage() {
           <p className="mt-4 text-lg text-white/80">
             {t("resources.cta.subtitle")}
           </p>
-          <Link
+          <LocaleLink
             href="/contact"
             className="mt-8 inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
           >
             {t("resources.cta.button")}
-          </Link>
+          </LocaleLink>
         </div>
       </section>
     </>

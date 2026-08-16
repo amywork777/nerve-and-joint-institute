@@ -1,0 +1,78 @@
+import { cityStateZip, locations } from "./locations";
+import { physician, practice } from "./site";
+import type { Language } from "./translations";
+
+const cities = locations.map((l) => l.city).join(" and ");
+const ciudades = locations.map((l) => l.city).join(" y ");
+const addresses = locations
+  .map((l) => `${l.street}, ${cityStateZip(l)}`)
+  .join("; ");
+
+interface Copy {
+  title: string;
+  description: string;
+}
+
+/** Per-page, per-locale title and description. */
+export const pageMeta: Record<string, Record<Language, Copy>> = {
+  home: {
+    en: {
+      title: `${practice.name} | Nerve & Joint Care in ${cities}, CA`,
+      description: practice.description,
+    },
+    es: {
+      title: `${practice.name} | Cuidado de Nervios y Articulaciones en ${ciudades}, CA`,
+      description: `Nerve and Joint Institute ofrece diagnóstico experto y tratamiento para condiciones nerviosas y musculoesqueléticas — incluyendo neuropatía periférica, síndrome del túnel carpiano, radiculopatía, artritis y dolor crónico — en dos consultorios del norte de California, en ${ciudades}. Atendemos en español.`,
+    },
+  },
+  about: {
+    en: {
+      title: `About ${physician.honorificPrefix} ${physician.name} & Our Services`,
+      description: `${physician.displayName} is a Diplomate of the American Board of Electrodiagnostic Medicine treating nerve and musculoskeletal conditions in ${cities}, CA. Services include regenerative medicine, EMG testing, BOTOX, and rehabilitation.`,
+    },
+    es: {
+      title: `Acerca del ${physician.honorificPrefix} ${physician.name} y Nuestros Servicios`,
+      description: `El ${physician.honorificPrefix} ${physician.displayName} es Diplomado del American Board of Electrodiagnostic Medicine y trata condiciones nerviosas y musculoesqueléticas en ${ciudades}, CA. Los servicios incluyen medicina regenerativa, pruebas de EMG, BOTOX y rehabilitación.`,
+    },
+  },
+  contact: {
+    en: {
+      title: `Contact & Locations in ${cities}, CA`,
+      description: `Schedule a consultation with ${practice.name}. Call ${practice.phone} or visit one of our two offices: ${addresses}. Open Monday through Friday, 8:00 AM to 5:00 PM.`,
+    },
+    es: {
+      title: `Contacto y Ubicaciones en ${ciudades}, CA`,
+      description: `Agende una consulta con ${practice.name}. Llame al ${practice.phone} o visite uno de nuestros dos consultorios: ${addresses}. Abierto de lunes a viernes, de 8:00 AM a 5:00 PM.`,
+    },
+  },
+  resources: {
+    en: {
+      title: "Patient Resources & FAQs",
+      description:
+        "Insurance we accept, what to expect at your first visit, and answers to common questions about EMG testing, workers' compensation, and the conditions Dr. Zhou treats.",
+    },
+    es: {
+      title: "Recursos para Pacientes y Preguntas Frecuentes",
+      description:
+        "Seguros que aceptamos, qué esperar en su primera visita y respuestas a preguntas comunes sobre pruebas de EMG, compensación laboral y las condiciones que trata el Dr. Zhou.",
+    },
+  },
+};
+
+/** Suffix appended to a condition page title, per locale. */
+export const conditionTitleSuffix: Record<Language, string> = {
+  en: "Diagnosis & Treatment",
+  es: "Diagnóstico y Tratamiento",
+};
+
+/** Sentence appended to a condition description, per locale. */
+export function conditionDescriptionSuffix(language: Language): string {
+  return language === "es"
+    ? `Evaluado y tratado por ${practice.name} en ${ciudades}, CA.`
+    : `Evaluated and treated by ${practice.name} in ${cities}, CA.`;
+}
+
+export const openGraphLocale: Record<Language, string> = {
+  en: "en_US",
+  es: "es_US",
+};
