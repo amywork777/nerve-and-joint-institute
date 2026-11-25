@@ -268,8 +268,8 @@ export const translations = {
   },
   "resources.faq2.q": { en: "Where are you located?", es: "¿Dónde están ubicados?" },
   "resources.faq2.a": {
-    en: "We have two locations: 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687 and 841 Sterling Parkway, Lincoln, CA 95648-7324.",
-    es: "Tenemos dos ubicaciones: 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687 y 841 Sterling Parkway, Lincoln, CA 95648-7324.",
+    en: "We have two locations: 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687 and 841 Sterling Parkway, Suite 130, Lincoln, CA 95648-7324.",
+    es: "Tenemos dos ubicaciones: 1001 Nut Tree Road, Suite 110, Vacaville, CA 95687 y 841 Sterling Parkway, Suite 130, Lincoln, CA 95648-7324.",
   },
   "resources.faq3.q": { en: "Do you accept workers' compensation cases?", es: "¿Aceptan casos de compensación laboral?" },
   "resources.faq3.a": {

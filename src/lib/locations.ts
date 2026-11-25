@@ -21,11 +21,11 @@ export const locations: Location[] = [
   {
     slug: "lincoln",
     nameKey: "location.lincoln",
-    street: "841 Sterling Parkway",
+    street: "841 Sterling Parkway, Suite 130",
     city: "Lincoln",
     region: "CA",
     postalCode: "95648-7324",
-    mapQuery: "841+Sterling+Pkwy,+Lincoln,+CA+95648",
+    mapQuery: "841+Sterling+Pkwy+Suite+130,+Lincoln,+CA+95648",
   },
 ];
 
