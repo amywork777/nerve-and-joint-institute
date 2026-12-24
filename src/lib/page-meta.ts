@@ -17,11 +17,11 @@ interface Copy {
 export const pageMeta: Record<string, Record<Language, Copy>> = {
   home: {
     en: {
-      title: `${practice.name} | Nerve & Joint Care in ${cities}, CA`,
+      title: `${practice.name} | EMG & Nerve Care in ${cities}, CA`,
       description: practice.description,
     },
     es: {
-      title: `${practice.name} | Cuidado de Nervios y Articulaciones en ${ciudades}, CA`,
+      title: `${practice.name} | EMG y atención neuromuscular en ${ciudades}, CA`,
       description: `Nerve and Joint Institute ofrece diagnóstico experto y tratamiento para condiciones nerviosas y musculoesqueléticas — incluyendo neuropatía periférica, síndrome del túnel carpiano, radiculopatía, artritis y dolor crónico — en dos consultorios del norte de California, en ${ciudades}. Atendemos en español.`,
     },
   },

@@ -18,34 +18,20 @@ export const translations = {
   "footer.copyright": { en: "Nerve and Joint Institute. All rights reserved.", es: "Nerve and Joint Institute. Todos los derechos reservados." },
 
   // ── Home – Hero ───────────────────────────────────────────
-  "home.hero.tagline": { en: "Where Expertise Meets Compassion", es: "Donde la Experiencia se Une a la Compasión" },
-  "home.hero.subtitle": {
-    en: "Your Health, Our Priority. Expert diagnosis and personalized treatment for nerve and musculoskeletal conditions.",
-    es: "Su Salud, Nuestra Prioridad. Diagnóstico experto y tratamiento personalizado para condiciones nerviosas y musculoesqueléticas.",
-  },
-  "home.hero.learnMore": { en: "Learn More", es: "Más Información" },
+  "home.hero.tagline": {"en": "EMG and nerve testing in Lincoln and Vacaville", "es": "EMG y estudios de nervios en Lincoln y Vacaville"},
+  "home.hero.subtitle": {"en": "Dr. Jianxun Zhou evaluates numbness, tingling and weakness with electromyography (EMG) and nerve conduction studies. He also treats joint, muscle and spine conditions.", "es": "El Dr. Jianxun Zhou evalúa el entumecimiento, el hormigueo y la debilidad mediante electromiografía (EMG) y estudios de conducción nerviosa. También trata afecciones de las articulaciones, los músculos y la columna."},
+  "home.hero.board": { en: "Board certified by the American Board of Physical Medicine and Rehabilitation", es: "Certificado por el American Board of Physical Medicine and Rehabilitation" },
+  "home.hero.learnMore": {"en": "Meet Dr. Zhou", "es": "Conozca al Dr. Zhou"},
 
   // ── Home – Why Trust ──────────────────────────────────────
-  "home.whyTrust.title": { en: "Why Patients Trust Dr. Zhou", es: "Por Qué los Pacientes Confían en el Dr. Zhou" },
-  "home.whyTrust.subtitle": {
-    en: "Precision neuromuscular care with a compassionate, patient-first approach.",
-    es: "Atención neuromuscular de precisión con un enfoque compasivo centrado en el paciente.",
-  },
-  "home.whyTrust.wholePerson.title": { en: "Whole-Person Care", es: "Atención Integral" },
-  "home.whyTrust.wholePerson.desc": {
-    en: "Compassionate, patient-first approach \u2014 like treating family.",
-    es: "Enfoque compasivo centrado en el paciente \u2014 como tratar a la familia.",
-  },
-  "home.whyTrust.expertise.title": { en: "Deep Expertise", es: "Amplia Experiencia" },
-  "home.whyTrust.expertise.desc": {
-    en: "Years of experience in EMG, interventional spine procedures, and musculoskeletal conditions.",
-    es: "Años de experiencia en EMG, procedimientos intervencionistas de columna y condiciones musculoesqueléticas.",
-  },
-  "home.whyTrust.modern.title": { en: "Modern Methods", es: "Métodos Modernos" },
-  "home.whyTrust.modern.desc": {
-    en: "Uses the latest tools and techniques for accurate diagnosis and effective treatment.",
-    es: "Utiliza las herramientas y técnicas más recientes para un diagnóstico preciso y tratamiento efectivo.",
-  },
+  "home.whyTrust.title": {"en": "Dr. Zhou’s experience", "es": "Experiencia del Dr. Zhou"},
+  "home.whyTrust.subtitle": {"en": "From hospital-based nerve testing to care for injured workers in California.", "es": "Desde estudios de nervios en el hospital hasta la atención de trabajadores lesionados en California."},
+  "home.whyTrust.wholePerson.title": {"en": "EMG fellowship", "es": "Formación en EMG"},
+  "home.whyTrust.wholePerson.desc": {"en": "Dr. Zhou completed a fellowship in electrodiagnostic and spine medicine at the University of Massachusetts.", "es": "El Dr. Zhou completó una formación avanzada en medicina electrodiagnóstica y de la columna en la Universidad de Massachusetts."},
+  "home.whyTrust.expertise.title": {"en": "Illinois Neurological Institute", "es": "Illinois Neurological Institute"},
+  "home.whyTrust.expertise.desc": {"en": "He worked as an interventional physiatrist and electrodiagnostic consultant in the Department of Neurosurgery at OSF Illinois Neurological Institute.", "es": "Ejerció como fisiatra intervencionista y consultor en electrodiagnóstico en el Departamento de Neurocirugía del OSF Illinois Neurological Institute."},
+  "home.whyTrust.modern.title": {"en": "Workers’ compensation", "es": "Lesiones laborales"},
+  "home.whyTrust.modern.desc": {"en": "Dr. Zhou has eight years of experience in workers’ compensation. He evaluates nerve and musculoskeletal problems after workplace injuries.", "es": "El Dr. Zhou tiene ocho años de experiencia en compensación laboral. Evalúa problemas nerviosos y musculoesqueléticos tras lesiones en el trabajo."},
 
   // ── Home – Services ───────────────────────────────────────
   "home.services.title": { en: "Our Services", es: "Nuestros Servicios" },
@@ -143,10 +129,7 @@ export const translations = {
 
   // ── About Page ────────────────────────────────────────────
   "about.hero.title": { en: "About Our Practice", es: "Acerca de Nuestra Práctica" },
-  "about.hero.subtitle": {
-    en: "Precision neuromuscular care with Dr. Jianxun Zhou.",
-    es: "Atención neuromuscular de precisión con el Dr. Jianxun Zhou.",
-  },
+  "about.hero.subtitle": {"en": "EMG, nerve conduction studies and rehabilitation in Lincoln and Vacaville.", "es": "EMG, estudios de conducción nerviosa y rehabilitación en Lincoln y Vacaville."},
   "about.lead": { en: "Lead Physician", es: "Médico Principal" },
   "about.bio1": {
     en: "Looking for expert diagnosis and treatment of nerve and musculoskeletal issues? Dr. Jianxun Zhou specializes in EMG and musculoskeletal medicine, offering personalized care to help you move and feel better.",
@@ -300,11 +283,8 @@ export const translations = {
   "resources.cta.button": { en: "Get in Touch", es: "Contáctenos" },
 
   // ── Contact Page ──────────────────────────────────────────
-  "contact.hero.title": { en: "Get in Touch", es: "Contáctenos" },
-  "contact.hero.subtitle": {
-    en: "Start your journey to better living today. Schedule a consultation with Dr. Zhou.",
-    es: "Comience su camino hacia una vida mejor hoy. Agende una consulta con el Dr. Zhou.",
-  },
+  "contact.hero.title": {"en": "Lincoln and Vacaville offices", "es": "Consultorios en Lincoln y Vacaville"},
+  "contact.hero.subtitle": {"en": "One scheduling team serves both locations. Tell us which office you prefer when you call.", "es": "Nuestro equipo coordina las citas de ambos consultorios. Al llamar, indíquenos cuál prefiere."},
   "contact.form.title": { en: "Schedule a Consultation", es: "Agendar una Consulta" },
   "contact.form.subtitle": {
     en: "Fill out the form below and our team will contact you to confirm your appointment.",

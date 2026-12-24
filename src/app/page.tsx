@@ -6,7 +6,7 @@ import Image from "next/image";
 import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { conditions } from "@/lib/conditions";
-import { cityStateZip, locations } from "@/lib/locations";
+
 import type { TranslationKey } from "@/lib/translations";
 
 export default function Home() {
@@ -17,42 +17,38 @@ export default function Home() {
       {/* Hero */}
       <section className="relative bg-gradient-to-br from-teal-dark via-teal to-teal/90 text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
-        <div className="relative mx-auto max-w-7xl px-6 py-28 md:py-40">
-          <p className="text-2xl md:text-3xl font-serif font-bold text-white mb-2">
-            Nerve &amp; Joint Institute
-          </p>
-          <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-4">
-            Jianxun Zhou, M.D. PhD QME
-          </p>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight max-w-3xl">
-            {t("home.hero.tagline")}
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed">
-            {t("home.hero.subtitle")}
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <LocaleLink
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
-            >
-              {t("nav.schedule")}
-            </LocaleLink>
-            <LocaleLink
-              href="/about"
-              className="inline-flex items-center justify-center rounded-md border-2 border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-            >
-              {t("home.hero.learnMore")}
-            </LocaleLink>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 lg:grid-cols-[2.25fr_1fr] lg:py-12">
+          <div>
+            <p className="text-2xl md:text-3xl font-serif font-bold text-white mb-2">
+              Nerve &amp; Joint Institute
+            </p>
+            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-4">
+              Jianxun Zhou, M.D., Ph.D., QME
+            </p>
+            <h1 className="text-4xl md:text-5xl lg:text-[3.35rem] font-bold leading-tight text-balance">
+              {t("home.hero.tagline")}
+            </h1>
+            <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed">
+              {t("home.hero.subtitle")}
+            </p>
+            <p className="mt-3 text-white/90">{t("home.hero.board")}</p>
+            <div className="mt-7 flex flex-col sm:flex-row gap-4">
+              <LocaleLink
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-teal-dark hover:bg-gold/90 transition-colors"
+              >
+                {t("nav.schedule")}
+              </LocaleLink>
+              <LocaleLink
+                href="/about"
+                className="inline-flex items-center justify-center rounded-md border-2 border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              >
+                {t("home.hero.learnMore")}
+              </LocaleLink>
+            </div>
           </div>
-          <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-            {[...locations].sort((a, b) => Number(b.slug === "lincoln") - Number(a.slug === "lincoln")).map((location) => (
-              <p key={location.slug}>
-                <span className="font-semibold text-white/90">
-                  {t(location.nameKey as TranslationKey)}:
-                </span>{" "}
-                {location.street}, {cityStateZip(location)}
-              </p>
-            ))}
+          <div className="relative hidden aspect-[4/5] w-full max-w-[340px] justify-self-end overflow-hidden rounded-2xl ring-1 ring-white/20 lg:block">
+            <Image src="/dr-zhou.png" alt="Dr. Jianxun Zhou" fill sizes="(min-width: 1024px) 340px, 1px" className="object-cover object-top" />
           </div>
         </div>
       </section>
@@ -104,8 +100,8 @@ export default function Home() {
           </p>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {([
-              { titleKey: "service.regen.title" as const, descKey: "service.regen.desc" as const },
               { titleKey: "service.emg.title" as const, descKey: "service.emg.desc" as const },
+              { titleKey: "service.regen.title" as const, descKey: "service.regen.desc" as const },
               { titleKey: "service.botox.title" as const, descKey: "service.botox.desc" as const },
               { titleKey: "service.rehab.title" as const, descKey: "service.rehab.desc" as const },
             ]).map((service) => (
@@ -197,7 +193,7 @@ export default function Home() {
               {t("home.doctor.meet")}
             </p>
             <h2 className="mt-3 text-3xl md:text-4xl font-bold text-slate-800">
-              Jianxun Zhou, M.D. PhD QME
+              Jianxun Zhou, M.D., Ph.D., QME
             </h2>
             <p className="mt-2 text-muted font-medium">
               {t("home.doctor.cred1")}
@@ -270,7 +266,7 @@ export default function Home() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <LocaleLink
               href="/contact"
-              className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
+              className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-3.5 text-sm font-semibold text-teal-dark hover:bg-gold/90 transition-colors"
             >
               {t("nav.schedule")}
             </LocaleLink>
