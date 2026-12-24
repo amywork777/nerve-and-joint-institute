@@ -1,5 +1,7 @@
 "use client";
 
+import LincolnReferrals from "@/components/LincolnReferrals";
+
 import Image from "next/image";
 import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
@@ -43,7 +45,7 @@ export default function Home() {
             </LocaleLink>
           </div>
           <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-            {locations.map((location) => (
+            {[...locations].sort((a, b) => Number(b.slug === "lincoln") - Number(a.slug === "lincoln")).map((location) => (
               <p key={location.slug}>
                 <span className="font-semibold text-white/90">
                   {t(location.nameKey as TranslationKey)}:
@@ -54,6 +56,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <LincolnReferrals />
 
       {/* Why Patients Trust Dr. Zhou */}
       <section className="bg-white py-20 px-6">

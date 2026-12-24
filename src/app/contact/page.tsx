@@ -1,5 +1,7 @@
 "use client";
 
+import LincolnReferrals from "@/components/LincolnReferrals";
+
 import { useLanguage } from "@/lib/language-context";
 import {
   cityStateZip,
@@ -24,6 +26,8 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
+
+      <LincolnReferrals />
 
       <section className="bg-white py-20 px-6">
         <div className="mx-auto max-w-4xl">
@@ -103,7 +107,7 @@ export default function ContactPage() {
             {t("contact.office.locations")}
           </h3>
           <div className="grid gap-8 md:grid-cols-2">
-            {locations.map((location) => (
+            {[...locations].sort((a, b) => Number(b.slug === "lincoln") - Number(a.slug === "lincoln")).map((location) => (
               <div key={location.slug}>
                 <h4 className="text-base font-semibold text-slate-800 font-sans mb-3">
                   {t(location.nameKey as TranslationKey)}
