@@ -1,122 +1,60 @@
 "use client";
 
 import Link from "next/link";
-import LocaleLink from "@/components/LocaleLink";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import LocaleLink from "./LocaleLink";
+import { useRef, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
 
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { language, alternate, t } = useLanguage();
-
-  const navLinks = [
-    { href: "/about", label: t("nav.about") },
-    { href: "/library", label: language === "en" ? "Medical Library" : "Biblioteca médica" },
-    { href: "/referrals", label: language === "en" ? "Refer a Patient" : "Referir a un paciente" },
-    { href: "/resources", label: t("nav.resources") },
-    { href: "/contact", label: t("nav.contact") },
+  const { language, alternate, href } = useLanguage();
+  const path = usePathname();
+  const es = language === "es";
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
+  const links = [
+    ["/about", es ? "Dr. Zhou y servicios" : "Dr. Zhou & services"],
+    ["/resources", es ? "Para pacientes" : "For patients"],
+    ["/referrals", es ? "Referir a un paciente" : "Refer a patient"],
   ];
-
+  const item = (url: string, label: string) => (
+    <LocaleLink key={url} href={url} onClick={close}
+      aria-current={path === href(url) ? "page" : undefined}
+      className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 aria-[current=page]:bg-teal-light aria-[current=page]:text-teal">
+      {label}
+    </LocaleLink>
+  );
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <LocaleLink href="/" className="flex items-center gap-3">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white"
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
+      onKeyDown={event => { if (event.key === "Escape" && open) { close(); toggle.current?.focus(); } }}>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-3 py-3 sm:gap-3 sm:px-6">
+        <LocaleLink href="/" onClick={close} className="mr-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-wide.svg"
-            alt="Nerve and Joint Institute"
-            width={160}
-            height={44}
-          />
+          <img src="/logo-wide.svg" alt="Nerve and Joint Institute" width={128} height={57} className="w-24 sm:w-32" />
         </LocaleLink>
-
-        {/* Desktop nav */}
-        <nav className="hidden xl:flex items-center gap-5">
-          {navLinks.map((link) => (
-            <LocaleLink
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-slate-600 hover:text-teal transition-colors"
-            >
-              {link.label}
-            </LocaleLink>
-          ))}
-
-          <Link
-            href={alternate.href}
-            hrefLang={alternate.language}
-            className="flex items-center gap-1.5 rounded-md border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
-            aria-label={language === "en" ? "Cambiar a español" : "Switch to English"}
-          >
-            {language === "en" ? "🇲🇽 ES" : "🇺🇸 EN"}
-          </Link>
-
-          <LocaleLink
-            href="/contact"
-            className="rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold/90 transition-colors"
-          >
-            {t("nav.schedule")}
-          </LocaleLink>
+        <nav className="hidden lg:flex" aria-label={es ? "Principal" : "Main"}>
+          {links.map(([url,label]) => item(url,label))}
         </nav>
-
-        {/* Mobile: language toggle + hamburger */}
-        <div className="xl:hidden flex items-center gap-3">
-          <Link
-            href={alternate.href}
-            hrefLang={alternate.language}
-            className="flex items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
-            aria-label={language === "en" ? "Cambiar a español" : "Switch to English"}
-          >
-            {language === "en" ? "🇲🇽 ES" : "🇺🇸 EN"}
-          </Link>
-
-          <button
-            className="flex flex-col gap-1.5"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-expanded={mobileOpen} aria-label={language === "en" ? "Toggle menu" : "Abrir o cerrar menú"}
-          >
-            <span
-              className={`block h-0.5 w-6 bg-slate-700 transition-transform ${
-                mobileOpen ? "translate-y-2 rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 bg-slate-700 transition-opacity ${
-                mobileOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 bg-slate-700 transition-transform ${
-                mobileOpen ? "-translate-y-2 -rotate-45" : ""
-              }`}
-            />
-          </button>
-        </div>
+        <Link href={alternate.href} onClick={close} hrefLang={alternate.language}
+          className="grid size-11 place-items-center rounded-md text-sm font-medium text-teal hover:bg-teal-light"
+          aria-label={es ? "Switch to English" : "Cambiar a español"}>{es ? "EN" : "ES"}</Link>
+        <LocaleLink href="/contact" onClick={close} className="inline-flex min-h-11 items-center rounded-md bg-teal px-3 text-sm font-semibold text-white hover:bg-teal-dark sm:px-5">
+          <span className="sm:hidden">{es ? "Citas" : "Schedule"}</span>
+          <span className="hidden sm:inline">{es ? "Citas y contacto" : "Appointments & contact"}</span>
+        </LocaleLink>
+        <button ref={toggle} type="button" className="grid size-11 place-items-center rounded-md text-teal hover:bg-teal-light lg:hidden"
+          onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={es ? "Menú" : "Menu"}>
+          <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"} />
+          </svg>
+        </button>
+        <nav id="mobile-nav" hidden={!open} className="w-full border-t border-slate-200 pt-2 lg:hidden" aria-label={es ? "Principal" : "Main"}>
+          {links.map(([url,label]) => item(url,label))}
+          {item("/library",es ? "Biblioteca médica" : "Medical library")}
+        </nav>
       </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <nav className="xl:hidden border-t bg-white px-6 pb-4">
-          {navLinks.map((link) => (
-            <LocaleLink
-              key={link.href}
-              href={link.href}
-              className="block py-3 text-sm font-medium text-slate-600 hover:text-teal"
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </LocaleLink>
-          ))}
-
-          <LocaleLink
-            href="/contact"
-            className="mt-2 block rounded-md bg-gold px-5 py-2.5 text-center text-sm font-semibold text-white"
-            onClick={() => setMobileOpen(false)}
-          >
-            {t("nav.schedule")}
-          </LocaleLink>
-        </nav>
-      )}
     </header>
   );
 }

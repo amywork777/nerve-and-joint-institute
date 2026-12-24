@@ -3,14 +3,8 @@
 import LincolnReferrals from "@/components/LincolnReferrals";
 
 import { useLanguage } from "@/lib/language-context";
-import {
-  cityStateZip,
-  directionsUrl,
-  locations,
-  mapEmbedUrl,
-} from "@/lib/locations";
 import { practice } from "@/lib/site";
-import type { TranslationKey } from "@/lib/translations";
+
 
 export default function ContactPage() {
   const { t } = useLanguage();
@@ -18,7 +12,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="bg-gradient-to-r from-teal-dark to-teal py-20 px-6 text-white">
+      <section className="bg-gradient-to-r from-teal-dark to-teal py-10 px-6 text-white">
         <div className="mx-auto max-w-7xl">
           <h1 className="text-4xl md:text-5xl font-bold">{t("contact.hero.title")}</h1>
           <p className="mt-4 text-lg text-white/80 max-w-2xl">
@@ -27,16 +21,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <LincolnReferrals />
+      <LincolnReferrals maps />
 
-      <section className="bg-white py-20 px-6">
+      <section className="bg-white py-10 px-6">
         <div className="mx-auto max-w-4xl">
           {/* Contact Info + Hours */}
           <div className="grid gap-12 md:grid-cols-2">
             <div>
-              <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
+              <h2 className="text-lg font-semibold text-slate-800 font-sans mb-3">
                 {t("contact.office.info")}
-              </h3>
+              </h2>
               <ul className="space-y-2 text-sm text-muted">
                 <li>
                   <span className="font-medium text-slate-700">Phone:</span>{" "}
@@ -78,9 +72,9 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-slate-800 font-sans mb-3">
+              <h2 className="text-lg font-semibold text-slate-800 font-sans mb-3">
                 {t("contact.office.hours")}
-              </h3>
+              </h2>
               <ul className="space-y-2 text-sm text-muted">
                 <li className="flex justify-between">
                   <span>{t("contact.office.monFri")}</span>
@@ -100,46 +94,6 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
-          </div>
-
-          {/* Maps + Addresses */}
-          <h3 className="mt-16 text-lg font-semibold text-slate-800 font-sans mb-3">
-            {t("contact.office.locations")}
-          </h3>
-          <div className="grid gap-8 md:grid-cols-2">
-            {[...locations].sort((a, b) => Number(b.slug === "lincoln") - Number(a.slug === "lincoln")).map((location) => (
-              <div key={location.slug}>
-                <h4 className="text-base font-semibold text-slate-800 font-sans mb-3">
-                  {t(location.nameKey as TranslationKey)}
-                </h4>
-                <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                  <iframe
-                    title={`${practice.name} — ${cityStateZip(location)}`}
-                    src={mapEmbedUrl(location)}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-                <p className="text-sm text-muted leading-relaxed">
-                  {location.street}
-                  <br />
-                  {cityStateZip(location)}
-                </p>
-                <a
-                  href={directionsUrl(location)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:text-teal-dark transition-colors"
-                >
-                  {t("contact.office.directions")}
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            ))}
           </div>
         </div>
       </section>

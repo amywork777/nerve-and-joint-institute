@@ -2,21 +2,23 @@
 
 import LocaleLink from "./LocaleLink";
 import { useLanguage } from "@/lib/language-context";
-import { locations, cityStateZip, directionsUrl } from "@/lib/locations";
+import { locations, cityStateZip, directionsUrl, mapEmbedUrl } from "@/lib/locations";
 import { practice } from "@/lib/site";
 
-export default function LincolnReferrals() {
+export default function LincolnReferrals({ maps = false }: { maps?: boolean } = {}) {
   const es = useLanguage().language === "es";
   const offices = [...locations].sort((a, b) => Number(b.slug === "lincoln") - Number(a.slug === "lincoln"));
   return (
     <section aria-labelledby="offices-title" className="bg-teal-light/60 px-5 py-8 md:py-10">
       <div className="mx-auto max-w-7xl">
-        <h2 id="offices-title" className="mb-5 text-2xl font-bold text-teal-dark">
+        <h2 id="offices-title" className="sr-only">
           {es ? "Dos consultorios en el norte de California" : "Two Northern California offices"}
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {offices.map(office => (
             <article key={office.slug} id={office.slug} className="scroll-mt-28 rounded-xl border border-slate-200 bg-white p-5 lg:p-6">
+              {maps && <iframe className="mb-4 h-44 w-full rounded-lg" loading="lazy" title={office.city}
+                src={mapEmbedUrl(office)} allowFullScreen referrerPolicy="no-referrer-when-downgrade" />}
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="text-2xl font-bold text-teal">{office.city}</h3>
                 <a className="text-sm font-semibold text-teal underline underline-offset-4" href={directionsUrl(office)} aria-label={(es ? "Cómo llegar a " : "Directions to ") + office.city}>{es ? "Cómo llegar" : "Directions"}</a>
@@ -30,9 +32,6 @@ export default function LincolnReferrals() {
         </div>
         <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm text-teal-dark">
           <LocaleLink className="font-bold underline underline-offset-4" href="/referrals">{es ? "Referir a un paciente" : "Refer a patient"} →</LocaleLink>
-          <strong>{es ? "Guías para referir a Lincoln (en inglés)" : "Lincoln referral guides"}</strong>
-          <a className="underline underline-offset-4 hover:text-teal" href="/lincoln/Workers-comp.pdf">{es ? "Lesiones laborales" : "Workers’ compensation"} (PDF)</a>
-          <a className="underline underline-offset-4 hover:text-teal" href="/lincoln/Personal-injury.pdf">{es ? "Lesiones personales" : "Personal injury"} (PDF)</a>
         </div>
       </div>
     </section>
