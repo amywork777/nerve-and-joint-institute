@@ -20,7 +20,7 @@ export default function LincolnOffice({ es }: { es: boolean }) {
         <p><Link className={link} href={path("/library")}>{say("What to expect and how to prepare", "Guías de preparación para la EMG")}</Link> →</p>
         <h2 className="pt-3 text-2xl font-bold text-teal-dark">{say("Referring to Lincoln", "Referencias a Lincoln")}</h2>
         <p>{say("Indicate Lincoln on the order and specify the area and side to test. For work injuries, include the claim and authorization information. Call to confirm the secure destination before sending records.", "Indique Lincoln en la orden y especifique la zona y el lado que se deben evaluar. Para lesiones laborales, incluya los datos del reclamo y la autorización. Llame para confirmar el destino seguro antes de enviar expedientes.")}</p>
-        <Link className={link} href={path("/referrals")}>{say("Referral instructions and Lincoln forms", "Instrucciones y guías de Lincoln")}</Link>
+        <Link className={link} href={path("/referrals")}>{say("Referral instructions and guides", "Instrucciones y guías de referencia")}</Link>
       </div>
       <aside className="rounded-xl bg-teal-light/60 p-5">
         <iframe title={say("Lincoln office map","Mapa del consultorio en Lincoln")} src={mapEmbedUrl(office)} className="mb-5 h-60 w-full rounded-lg" loading="lazy" referrerPolicy="no-referrer" />

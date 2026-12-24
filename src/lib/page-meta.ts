@@ -24,8 +24,8 @@ export const pageMeta: Record<string, Record<Language, Copy>> = {
     es: {title: "Biblioteca médica | EMG y afecciones de los nervios", description: "Consulte información sobre la EMG, la preparación para su cita y las afecciones de nervios y articulaciones."},
   },
   referrals: {
-    en: {title: "Refer a Patient | EMG in Lincoln and Vacaville", description: "Coordinate EMG and nerve conduction studies, confirm authorization requirements and access Lincoln referral guides."},
-    es: {title: "Referencias para EMG en Lincoln y Vacaville", description: "Coordine estudios de conducción nerviosa y EMG, confirme los requisitos de autorización y consulte las guías para Lincoln."},
+    en: {title: "Refer a Patient | EMG in Lincoln and Vacaville", description: "Coordinate EMG and nerve conduction studies, confirm authorization requirements and download referral guides for both offices."},
+    es: {title: "Referencias para EMG en Lincoln y Vacaville", description: "Coordine estudios de conducción nerviosa y EMG, confirme los requisitos de autorización y consulte las guías para ambos consultorios."},
   },
   home: {
     en: {
