@@ -4,5 +4,5 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata("referrals", "/referrals", "en");
 
 export default function Page() {
-  return <PracticeGuides es={false} library={false} />;
+  return <PracticeGuides es={false} />;
 }

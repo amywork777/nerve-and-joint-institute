@@ -22,7 +22,7 @@ export default function Header() {
   const item = (url: string, label: string) => (
     <LocaleLink key={url} href={url} onClick={close}
       aria-current={path === href(url) ? "page" : undefined}
-      className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 aria-[current=page]:bg-teal-light aria-[current=page]:text-teal">
+      className="flex min-h-11 items-center rounded-md px-2 xl:px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 aria-[current=page]:bg-teal-light aria-[current=page]:text-teal">
       {label}
     </LocaleLink>
   );
@@ -30,17 +30,20 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white"
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => { if (event.key === "Escape" && open) { close(); toggle.current?.focus(); } }}>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-3 py-3 sm:gap-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-3 py-3 sm:gap-2 sm:px-6">
         <LocaleLink href="/" onClick={close} className="mr-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-wide.svg" alt="Nerve and Joint Institute" width={128} height={57} className="w-24 sm:w-32" />
+          <img src="/logo-wide.svg" alt="Nerve and Joint Institute" width={128} height={57} className="w-[88px] min-[360px]:w-24 sm:w-32" />
         </LocaleLink>
         <nav className="hidden lg:flex" aria-label={es ? "Principal" : "Main"}>
           {links.map(([url,label]) => item(url,label))}
         </nav>
         <Link href={path.startsWith("/library/") ? "/es/library" : alternate.href} onClick={close} hrefLang={alternate.language}
-          className="grid size-11 place-items-center rounded-md text-sm font-medium text-teal hover:bg-teal-light"
-          aria-label={es ? "Switch to English" : "Cambiar a español"}>{es ? "EN" : "ES"}</Link>
+          className="inline-flex min-h-11 items-center justify-center gap-1 rounded-md px-1 text-sm font-medium text-teal hover:bg-teal-light"
+          aria-label={es ? "Switch to English" : "Cambiar a español"}>
+          <span aria-hidden="true" className="text-lg">{es ? "🇺🇸" : "🇲🇽"}</span>
+          {es ? "EN" : "ES"}
+        </Link>
         <LocaleLink href="/contact" onClick={close} className="inline-flex min-h-11 items-center rounded-md bg-teal px-3 text-sm font-semibold text-white hover:bg-teal-dark sm:px-5">
           <span className="sm:hidden">{es ? "Citas" : "Schedule"}</span>
           <span className="hidden sm:inline">{es ? "Citas y contacto" : "Appointments & contact"}</span>

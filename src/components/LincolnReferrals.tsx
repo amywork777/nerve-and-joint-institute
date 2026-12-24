@@ -20,7 +20,7 @@ export default function LincolnReferrals({ maps = false }: { maps?: boolean } = 
               {maps && <iframe className="mb-4 h-44 w-full rounded-lg" loading="lazy" title={office.city}
                 src={mapEmbedUrl(office)} allowFullScreen referrerPolicy="no-referrer-when-downgrade" />}
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-2xl font-bold text-teal">{office.city}</h3>
+                <h3 className="text-2xl font-bold text-teal">{office.slug === "lincoln" ? <LocaleLink className="hover:underline underline-offset-4" href="/lincoln">{office.city} <span className="text-sm">→</span></LocaleLink> : office.city}</h3>
                 <a className="text-sm font-semibold text-teal underline underline-offset-4" href={directionsUrl(office)} aria-label={(es ? "Cómo llegar a " : "Directions to ") + office.city}>{es ? "Cómo llegar" : "Directions"}</a>
               </div>
               <p className="mt-2 text-slate-700">{office.street}, {cityStateZip(office)}</p>

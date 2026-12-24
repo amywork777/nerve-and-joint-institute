@@ -15,6 +15,10 @@ interface Copy {
 
 /** Per-page, per-locale title and description. */
 export const pageMeta: Record<string, Record<Language, Copy>> = {
+  lincoln: {
+    en: {title: "EMG Testing in Lincoln, CA", description: "Schedule EMG and nerve conduction studies with Dr. Jianxun Zhou at 841 Sterling Parkway, Suite 130 in Lincoln, CA. Find directions and referral instructions."},
+    es: {title: "Estudios de EMG en Lincoln, California", description: "Programe una EMG o un estudio de conducción nerviosa con el Dr. Zhou en 841 Sterling Parkway, Suite 130, Lincoln. Consulte cómo llegar y enviar una orden."},
+  },
   library: {
     en: {title: "Medical Library | EMG and Nerve Conditions", description: "Explore EMG testing, patient resources and guides to nerve and joint conditions in Lincoln and Vacaville."},
     es: {title: "Biblioteca médica | EMG y afecciones de los nervios", description: "Consulte información sobre la EMG, la preparación para su cita y las afecciones de nervios y articulaciones."},
@@ -25,8 +29,8 @@ export const pageMeta: Record<string, Record<Language, Copy>> = {
   },
   home: {
     en: {
-      title: `${practice.name} | EMG & Nerve Care in ${cities}, CA`,
-      description: practice.description,
+      title: `EMG Testing in Lincoln & Vacaville, CA | ${practice.name}`,
+      description: "Dr. Jianxun Zhou offers EMG testing, nerve conduction studies and musculoskeletal care in Lincoln and Vacaville, California. Call (916) 741-0848 for appointments.",
     },
     es: {
       title: `${practice.name} | EMG y atención neuromuscular en ${ciudades}, CA`,

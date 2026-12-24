@@ -59,7 +59,7 @@ export default async function Article(props: Props) {
       </div>
     </aside>
     <h2 className="text-xl font-bold">Sources</h2>
-    <ul className="mt-2 space-y-2">{a.sources.map(s => <li key={s.url}><a className={link} href={s.url}>{s.label}</a></li>)}</ul>
+    <ul className="mt-2 space-y-1 text-sm text-slate-600">{a.sources.map(s => <li key={s.url}>{s.label}</li>)}</ul>
     <p className="mt-8 border-t border-slate-200 pt-5">Read next · <Link className={link} href={"/library/" + related.slug}>{related.title}</Link></p>
   </article>;
 }

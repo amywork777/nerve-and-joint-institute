@@ -2,7 +2,7 @@
 
 import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
-import { cityStateZip, directionsUrl, locations } from "@/lib/locations";
+import { cityStateZip, locations } from "@/lib/locations";
 import { practice } from "@/lib/site";
 import type { TranslationKey } from "@/lib/translations";
 
@@ -33,14 +33,12 @@ export default function Footer() {
                 <br />
                 {cityStateZip(location)}
                 <br />
-                <a
-                  href={directionsUrl(location)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <LocaleLink
+                  href={location.slug === "lincoln" ? "/lincoln" : "/contact#vacaville"}
                   className="text-teal-light/80 underline underline-offset-2 hover:text-white transition-colors"
                 >
-                  {t("contact.office.directions")}
-                </a>
+                  {language === "en" ? "Office details" : "Ver consultorio"}
+                </LocaleLink>
               </p>
             ))}
           </div>

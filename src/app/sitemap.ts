@@ -9,6 +9,7 @@ const PATHS: Array<{ path: string; priority: number; changeFrequency: "monthly" 
   { path: "/", priority: 1, changeFrequency: "monthly" },
   { path: "/about", priority: 0.9, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/lincoln", priority: 0.9, changeFrequency: "monthly" },
   { path: "/library", priority: 0.9, changeFrequency: "monthly" },
   { path: "/referrals", priority: 0.9, changeFrequency: "monthly" },
   { path: "/resources", priority: 0.7, changeFrequency: "monthly" },
