@@ -16,6 +16,7 @@ export default function Header() {
   const links = [
     ["/about", es ? "Dr. Zhou y servicios" : "Dr. Zhou & services"],
     ["/resources", es ? "Para pacientes" : "For patients"],
+    ["/library", es ? "Biblioteca médica" : "Medical library"],
     ["/referrals", es ? "Referir a un paciente" : "Refer a patient"],
   ];
   const item = (url: string, label: string) => (
@@ -52,7 +53,6 @@ export default function Header() {
         </button>
         <nav id="mobile-nav" hidden={!open} className="w-full border-t border-slate-200 pt-2 lg:hidden" aria-label={es ? "Principal" : "Main"}>
           {links.map(([url,label]) => item(url,label))}
-          {item("/library",es ? "Biblioteca médica" : "Medical library")}
         </nav>
       </div>
     </header>
