@@ -39,13 +39,14 @@ export default function AboutPage() {
   const credentials = [
     "cred.pmr" as const,
     "cred.edx" as const,
-    "cred.fellowship" as const,
+    "cred.qme" as const,
   ];
 
   const education = [
     "edu.md" as const,
     "edu.phd" as const,
     "edu.neuro" as const,
+    "edu.intern" as const,
     "edu.residency" as const,
     "edu.fellowship" as const,
   ];
@@ -67,8 +68,8 @@ export default function AboutPage() {
       {/* Doctor Bio */}
       <section className="bg-white py-20 px-6">
         <div className="mx-auto max-w-7xl grid gap-12 lg:grid-cols-5 items-start">
-          <div className="lg:col-span-2">
-            <div className="aspect-[3/4] rounded-2xl bg-gradient-to-br from-teal-light to-teal/20 overflow-hidden relative">
+          <div className="lg:col-span-2 lg:row-start-1">
+            <div className="mx-auto max-w-sm aspect-[4/5] rounded-2xl bg-gradient-to-br from-teal-light to-teal/20 overflow-hidden relative">
               <Image
                 src="/dr-zhou.png"
                 alt="Dr. Jianxun Zhou"
@@ -77,12 +78,12 @@ export default function AboutPage() {
               />
             </div>
           </div>
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 lg:col-start-3 lg:row-span-2">
             <p className="text-sm font-semibold text-gold uppercase tracking-wider">
               {t("about.lead")}
             </p>
             <h2 className="mt-2 text-3xl md:text-4xl font-bold text-slate-800">
-              Jianxun Zhou, M.D. PhD QME
+              Jianxun Zhou, MD, PhD, QME
             </h2>
 
             <div className="mt-3 space-y-1">
@@ -93,10 +94,10 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <p className="mt-6 text-muted leading-relaxed">
+            <p className="mt-6 text-slate-700 leading-relaxed">
               {t("about.bio1")}
             </p>
-            <p className="mt-4 text-muted leading-relaxed">
+            <p className="mt-4 text-slate-700 leading-relaxed">
               {t("about.bio2")}
             </p>
 
@@ -106,13 +107,18 @@ export default function AboutPage() {
               </h3>
               <ul className="space-y-2">
                 {education.map((key) => (
-                  <li key={key} className="text-sm text-muted flex gap-2">
-                    <span className="text-teal mt-1 shrink-0">&#10003;</span>
+                  <li key={key} className="text-sm leading-6 text-slate-700 flex gap-2">
+                    <span className="text-teal shrink-0">&#10003;</span>
                     {t(key)}
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+          <div className="space-y-3 text-sm leading-6 text-slate-700 lg:col-span-2 lg:row-start-2">
+            <h3 className="font-sans font-semibold uppercase tracking-wider text-slate-800">{t("about.research")}</h3>
+            <p>{t("about.researchBio")}</p>
+            <p>{t("about.societies")}</p>
           </div>
         </div>
       </section>
@@ -128,7 +134,7 @@ export default function AboutPage() {
               <h3 className="text-lg font-semibold text-slate-800 font-sans">
                 {t("home.whyTrust.wholePerson.title")}
               </h3>
-              <p className="mt-2 text-sm text-muted leading-relaxed">
+              <p className="mt-2 text-sm text-slate-700 leading-relaxed">
                 {t("home.whyTrust.wholePerson.desc")}
               </p>
             </div>
@@ -136,7 +142,7 @@ export default function AboutPage() {
               <h3 className="text-lg font-semibold text-slate-800 font-sans">
                 {t("home.whyTrust.expertise.title")}
               </h3>
-              <p className="mt-2 text-sm text-muted leading-relaxed">
+              <p className="mt-2 text-sm text-slate-700 leading-relaxed">
                 {t("home.whyTrust.expertise.desc")}
               </p>
             </div>
@@ -144,7 +150,7 @@ export default function AboutPage() {
               <h3 className="text-lg font-semibold text-slate-800 font-sans">
                 {t("home.whyTrust.modern.title")}
               </h3>
-              <p className="mt-2 text-sm text-muted leading-relaxed">
+              <p className="mt-2 text-sm text-slate-700 leading-relaxed">
                 {t("home.whyTrust.modern.desc")}
               </p>
             </div>
@@ -184,7 +190,7 @@ export default function AboutPage() {
                 <h3 className="text-lg font-semibold text-slate-800 font-sans">
                   {t(service.titleKey)}
                 </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
+                <p className="mt-2 text-sm text-slate-700 leading-relaxed">
                   {t(service.descKey)}
                 </p>
               </div>
@@ -228,7 +234,7 @@ export default function AboutPage() {
                   <h3 className="text-base font-semibold text-slate-800 group-hover:text-teal transition-colors font-sans">
                     {t(condition.titleKey as TranslationKey)}
                   </h3>
-                  <p className="mt-1.5 text-sm text-muted leading-relaxed line-clamp-2">
+                  <p className="mt-1.5 text-sm text-slate-700 leading-relaxed line-clamp-2">
                     {t(condition.shortDescKey as TranslationKey)}
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-teal">

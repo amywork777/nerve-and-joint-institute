@@ -44,6 +44,7 @@ export const physician = {
     "M.D.",
     "Ph.D.",
     "Qualified Medical Evaluator (QME)",
+    "Diplomate, American Board of Physical Medicine and Rehabilitation",
     "Diplomate, American Board of Electrodiagnostic Medicine",
   ],
 } as const;

@@ -27,9 +27,15 @@ export const translations = {
   "home.whyTrust.title": {"en": "Dr. Zhou’s experience", "es": "Experiencia del Dr. Zhou"},
   "home.whyTrust.subtitle": {"en": "From hospital-based nerve testing to care for injured workers in California.", "es": "Desde estudios de nervios en el hospital hasta la atención de trabajadores lesionados en California."},
   "home.whyTrust.wholePerson.title": {"en": "EMG fellowship", "es": "Formación en EMG"},
-  "home.whyTrust.wholePerson.desc": {"en": "Dr. Zhou completed a fellowship in electrodiagnostic and spine medicine at the University of Massachusetts.", "es": "El Dr. Zhou completó una formación avanzada en medicina electrodiagnóstica y de la columna en la Universidad de Massachusetts."},
+  "home.whyTrust.wholePerson.desc": {
+    en: "At the University of Massachusetts in Worcester, Dr. Zhou trained in electrodiagnostic testing and interventional spine care.",
+    es: "En la Universidad de Massachusetts en Worcester, el Dr. Zhou se formó en estudios electrodiagnósticos y procedimientos intervencionistas de columna.",
+  },
   "home.whyTrust.expertise.title": {"en": "Illinois Neurological Institute", "es": "Illinois Neurological Institute"},
-  "home.whyTrust.expertise.desc": {"en": "He worked as an interventional physiatrist and electrodiagnostic consultant in the Department of Neurosurgery at OSF Illinois Neurological Institute.", "es": "Ejerció como fisiatra intervencionista y consultor en electrodiagnóstico en el Departamento de Neurocirugía del OSF Illinois Neurological Institute."},
+  "home.whyTrust.expertise.desc": {
+    en: "As a consultant in neurosurgery, Dr. Zhou used EMG and nerve conduction studies to evaluate complex nerve and muscle problems.",
+    es: "Como consultor del servicio de neurocirugía, el Dr. Zhou utilizó la EMG y los estudios de conducción nerviosa para evaluar problemas complejos de los nervios y los músculos.",
+  },
   "home.whyTrust.modern.title": {"en": "Workers’ compensation", "es": "Lesiones laborales"},
   "home.whyTrust.modern.desc": {"en": "Dr. Zhou has eight years of experience in workers’ compensation. He evaluates nerve and musculoskeletal problems after workplace injuries.", "es": "El Dr. Zhou tiene ocho años de experiencia en compensación laboral. Evalúa problemas nerviosos y musculoesqueléticos tras lesiones en el trabajo."},
 
@@ -71,12 +77,12 @@ export const translations = {
     es: "Diplomado, American Board of Electrodiagnostic Medicine",
   },
   "home.doctor.cred3": {
-    en: "Fellowship Trained in Electrodiagnostic Medicine & Interventional Pain",
-    es: "Capacitado en Fellowship en Medicina Electrodiagnóstica y Dolor Intervencionista",
+    en: "Fellowship in Interventional Spine and Electrodiagnostic Medicine",
+    es: "Formación avanzada en intervencionismo de columna y medicina electrodiagnóstica",
   },
   "home.doctor.bio": {
-    en: "Looking for expert diagnosis and treatment of nerve and musculoskeletal issues? Dr. Zhou specializes in EMG and musculoskeletal medicine, offering personalized care to help you move and feel better.",
-    es: "¿Busca diagnóstico y tratamiento experto de problemas nerviosos y musculoesqueléticos? El Dr. Zhou se especializa en EMG y medicina musculoesquelética, ofreciendo atención personalizada para ayudarle a moverse y sentirse mejor.",
+    en: "Dr. Zhou spent eight years at OSF Illinois Neurological Institute, where he evaluated patients for the neurosurgery team. Today he sees patients in Lincoln and Vacaville for nerve testing, spine and joint pain, and work-related injuries.",
+    es: "Durante ocho años, el Dr. Zhou evaluó a pacientes para el equipo de neurocirugía del OSF Illinois Neurological Institute. Hoy atiende en Lincoln y Vacaville a personas que necesitan estudios de los nervios o que presentan dolor de columna, dolor articular o lesiones laborales.",
   },
   "home.doctor.learnMore": { en: "Learn more about Dr. Zhou", es: "Más información sobre el Dr. Zhou" },
 
@@ -132,12 +138,12 @@ export const translations = {
   "about.hero.subtitle": {"en": "EMG, nerve conduction studies and rehabilitation in Lincoln and Vacaville.", "es": "EMG, estudios de conducción nerviosa y rehabilitación en Lincoln y Vacaville."},
   "about.lead": { en: "Lead Physician", es: "Médico Principal" },
   "about.bio1": {
-    en: "Looking for expert diagnosis and treatment of nerve and musculoskeletal issues? Dr. Jianxun Zhou specializes in EMG and musculoskeletal medicine, offering personalized care to help you move and feel better.",
-    es: "¿Busca diagnóstico y tratamiento experto de problemas nerviosos y musculoesqueléticos? El Dr. Jianxun Zhou se especializa en EMG y medicina musculoesquelética, ofreciendo atención personalizada para ayudarle a moverse y sentirse mejor.",
+    en: "Dr. Zhou is a physical medicine and rehabilitation physician who specializes in diagnosing nerve and muscle disorders. At his Lincoln and Vacaville offices, he performs EMG and nerve conduction studies, including evaluations for patients considering surgery. He also treats spine and joint pain and helps patients manage muscle stiffness caused by spasticity.",
+    es: "El Dr. Zhou es especialista en medicina física y rehabilitación y se dedica al diagnóstico de trastornos de los nervios y los músculos. En Lincoln y Vacaville realiza electromiografías y estudios de conducción nerviosa, incluso para pacientes que están considerando una cirugía. También trata el dolor de columna y de las articulaciones y ayuda a controlar la rigidez muscular causada por la espasticidad.",
   },
   "about.bio2": {
-    en: "Dr. Zhou earned his MD from Beijing Medical University and a PhD in Health and Rehabilitation Science from the University of Pittsburgh. He conducted neuroscience research at the University of Michigan before completing his residency in Physical Medicine and Rehabilitation at Albany Medical Center and a fellowship in Electrodiagnostic and Spine Medicine at the University of Massachusetts. He later practiced at Illinois Neurological Institute and now serves patients in California, focusing on chronic pain and workers\u2019 comp cases.",
-    es: "El Dr. Zhou obtuvo su título de Médico de Beijing Medical University y un Doctorado en Ciencias de la Salud y Rehabilitación de la University of Pittsburgh. Realizó investigación en neurociencia en la University of Michigan antes de completar su residencia en Medicina Física y Rehabilitación en Albany Medical Center y una beca en Medicina Electrodiagnóstica y de Columna en la University of Massachusetts. Posteriormente ejerció en Illinois Neurological Institute y ahora atiende pacientes en California, enfocándose en dolor crónico y casos de compensación laboral.",
+    en: "From 2012 to 2020, he worked in the Department of Neurosurgery at OSF Illinois Neurological Institute in Peoria. He also served as medical director of a spasticity clinic and as a clinical assistant professor of neurosurgery at the University of Illinois at Chicago. In California, he practiced in Concord, Stockton and Sacramento before opening his independent practice in 2024.",
+    es: "De 2012 a 2020 trabajó en el Departamento de Neurocirugía del OSF Illinois Neurological Institute en Peoria. También fue director médico de una clínica de espasticidad y profesor clínico asistente de neurocirugía en la Universidad de Illinois en Chicago. En California ejerció en Concord, Stockton y Sacramento antes de abrir su consulta independiente en 2024.",
   },
   "about.education": { en: "Education & Training", es: "Educación y Formación" },
   "about.services.title": { en: "Our Services", es: "Nuestros Servicios" },
@@ -175,24 +181,55 @@ export const translations = {
 
   // About – credentials
   "cred.pmr": {
-    en: "Diplomate, American Board of Physical Medicine & Rehabilitation",
-    es: "Diplomado, American Board of Physical Medicine & Rehabilitation",
+    en: "American Board of Physical Medicine and Rehabilitation · Certified in 2013",
+    es: "American Board of Physical Medicine and Rehabilitation · Certificación en 2013",
   },
   "cred.edx": {
-    en: "Diplomate, American Board of Electrodiagnostic Medicine",
-    es: "Diplomado, American Board of Electrodiagnostic Medicine",
+    en: "American Board of Electrodiagnostic Medicine · Certified in 2015",
+    es: "American Board of Electrodiagnostic Medicine · Certificación en 2015",
   },
-  "cred.fellowship": {
-    en: "Fellowship Trained in Electrodiagnostic Medicine and Interventional Pain",
-    es: "Capacitado en Fellowship en Medicina Electrodiagnóstica y Dolor Intervencionista",
+  "cred.qme": {
+    en: "California Qualified Medical Evaluator (QME)",
+    es: "Evaluador médico calificado de California (QME)",
   },
 
+  "edu.intern": {
+    en: "Internal medicine training, Albany Medical Center, 2007–2008",
+    es: "Formación en medicina interna, Albany Medical Center, 2007–2008",
+  },
+  "about.research": {
+    en: "Research and teaching",
+    es: "Investigación y docencia",
+  },
+  "about.researchBio": {
+    en: "Dr. Zhou studied how the nervous system processes sound and pain. His published research also examined which veterans received outpatient rehabilitation after a lower limb amputation. He has lectured on carpal tunnel testing, rehabilitation after workplace injuries and living with spasticity.",
+    es: "El Dr. Zhou estudió cómo el sistema nervioso procesa el sonido y el dolor. También publicó un estudio sobre qué veteranos recibieron rehabilitación ambulatoria tras la amputación de una extremidad inferior. Ha impartido conferencias sobre la evaluación del síndrome del túnel carpiano, la rehabilitación tras lesiones laborales y la vida con espasticidad.",
+  },
+  "about.societies": {
+    en: "His professional memberships have included the American Medical Association, the American Academy of Physical Medicine and Rehabilitation and the North American Spine Society.",
+    es: "Entre las organizaciones profesionales a las que ha pertenecido figuran la American Medical Association, la American Academy of Physical Medicine and Rehabilitation y la North American Spine Society.",
+  },
   // About – education
-  "edu.md": { en: "MD, Beijing Medical University", es: "MD, Beijing Medical University" },
-  "edu.phd": { en: "PhD in Health and Rehabilitation Science, University of Pittsburgh", es: "Doctorado en Ciencias de la Salud y Rehabilitación, University of Pittsburgh" },
-  "edu.neuro": { en: "Neuroscience Research, University of Michigan", es: "Investigación en Neurociencia, University of Michigan" },
-  "edu.residency": { en: "Residency in Physical Medicine and Rehabilitation, Albany Medical Center", es: "Residencia en Medicina Física y Rehabilitación, Albany Medical Center" },
-  "edu.fellowship": { en: "Fellowship in Electrodiagnostic and Spine Medicine, University of Massachusetts", es: "Fellowship en Medicina Electrodiagnóstica y de Columna, University of Massachusetts" },
+  "edu.md": {
+    en: "MD, Beijing Medical University (now Peking University Health Science Center), 1993",
+    es: "Título de médico, Beijing Medical University (hoy Peking University Health Science Center), 1993",
+  },
+  "edu.phd": {
+    en: "PhD in Communication Science and Disorders, University of Pittsburgh, 2003",
+    es: "Doctorado en Ciencias y Trastornos de la Comunicación, Universidad de Pittsburgh, 2003",
+  },
+  "edu.neuro": {
+    en: "Neuroscience research on pain and tinnitus, University of Michigan, 2003–2007",
+    es: "Investigación en neurociencia sobre el dolor y el tinnitus, Universidad de Michigan, 2003–2007",
+  },
+  "edu.residency": {
+    en: "Physical medicine and rehabilitation residency, Albany Medical Center, 2008–2011",
+    es: "Residencia en medicina física y rehabilitación, Albany Medical Center, 2008–2011",
+  },
+  "edu.fellowship": {
+    en: "Interventional spine and electrodiagnostic medicine fellowship, University of Massachusetts, Worcester, 2011–2012",
+    es: "Formación avanzada en intervencionismo de columna y medicina electrodiagnóstica, Universidad de Massachusetts en Worcester, 2011–2012",
+  },
 
   // ── Resources Page ────────────────────────────────────────
   "resources.hero.title": { en: "Patient Resources", es: "Recursos para Pacientes" },
