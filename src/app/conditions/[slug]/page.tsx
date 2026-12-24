@@ -9,7 +9,7 @@ import type { TranslationKey } from "@/lib/translations";
 
 export default function ConditionPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const condition = getConditionBySlug(slug);
 
   if (!condition) {
@@ -139,6 +139,15 @@ export default function ConditionPage() {
         </div>
       </section>
 
+      {language === "en" && (
+        <div className="mx-auto max-w-4xl px-6 py-5 font-semibold text-teal underline underline-offset-4">
+          {slug === "carpal-tunnel-syndrome" ?
+            <LocaleLink href="/library/carpal-tunnel-nerve-testing">How nerve testing helps evaluate carpal tunnel syndrome →</LocaleLink> :
+            ["radiculopathy", "low-back-pain", "neck-pain"].includes(slug) ?
+            <LocaleLink href="/library/emg-after-spine-mri">Why have an EMG after a spine MRI? →</LocaleLink> :
+            <LocaleLink href="/library">Explore the medical library →</LocaleLink>}
+        </div>
+      )}
       {/* Related conditions */}
       <section className="bg-teal-light py-16 px-6">
         <div className="mx-auto max-w-4xl">

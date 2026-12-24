@@ -37,7 +37,7 @@ export default function Header() {
         <nav className="hidden lg:flex" aria-label={es ? "Principal" : "Main"}>
           {links.map(([url,label]) => item(url,label))}
         </nav>
-        <Link href={alternate.href} onClick={close} hrefLang={alternate.language}
+        <Link href={path.startsWith("/library/") ? "/es/library" : alternate.href} onClick={close} hrefLang={alternate.language}
           className="grid size-11 place-items-center rounded-md text-sm font-medium text-teal hover:bg-teal-light"
           aria-label={es ? "Switch to English" : "Cambiar a español"}>{es ? "EN" : "ES"}</Link>
         <LocaleLink href="/contact" onClick={close} className="inline-flex min-h-11 items-center rounded-md bg-teal px-3 text-sm font-semibold text-white hover:bg-teal-dark sm:px-5">

@@ -1,3 +1,4 @@
+import articles from "@/lib/articles.json";
 import Link from "next/link";
 import { practice } from "@/lib/site";
 import { locations, cityStateZip, directionsUrl } from "@/lib/locations";
@@ -32,6 +33,14 @@ export default function PracticeGuides({ es, library }: { es: boolean; library: 
       <div>
         {library ? <>
           <h2 className={heading}>{say("Before your EMG", "Antes de su EMG")}</h2>
+          {es && <p className="mb-2 text-sm text-slate-600">Cinco artículos en inglés revisados por el Dr. Zhou</p>}
+          <ul lang="en" className="mb-6 divide-y divide-slate-200 border-y border-slate-200">
+            {articles.map(a => <li key={a.slug}>
+              <Link href={"/library/" + a.slug} className="flex min-h-14 items-center justify-between gap-4 py-3 font-semibold text-teal hover:underline">
+                {a.title}<span aria-hidden="true">→</span>
+              </Link>
+            </li>)}
+          </ul>
           <div className="grid sm:grid-cols-2 gap-4 mb-10">
             <a className={card} href={es ? "https://medlineplus.gov/spanish/pruebas-de-laboratorio/electromiografia-y-estudios-de-conduccion-nerviosa/" : "https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/"}>
               <span className="text-sm text-slate-600">MedlinePlus ↗</span>

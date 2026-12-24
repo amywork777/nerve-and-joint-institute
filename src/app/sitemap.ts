@@ -1,3 +1,4 @@
+import articles from "@/lib/articles.json";
 import type { MetadataRoute } from "next";
 import { conditions } from "@/lib/conditions";
 import { localizedPath } from "@/lib/i18n";
@@ -27,7 +28,7 @@ function absoluteUrl(path: string, language: "en" | "es"): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return PATHS.flatMap(({ path, priority, changeFrequency }) => {
+  const bilingual = PATHS.flatMap(({ path, priority, changeFrequency }) => {
     // Every entry declares both language versions, matching the hreflang
     // tags in the page head. Google wants the two to agree.
     const alternates = {
@@ -45,4 +46,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates,
     }));
   });
+  return [...bilingual, ...articles.map(({slug}) => ({
+    url: SITE_URL + "/library/" + slug,
+    lastModified: "2026-12-23",
+    images: [SITE_URL + "/guides/" + slug + ".png"],
+  }))];
 }

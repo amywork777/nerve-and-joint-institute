@@ -38,7 +38,9 @@ export default function ResourcesPage() {
             {t("resources.hero.subtitle")}
           </p>
         </div>
-        <div className="mx-auto mt-5 max-w-7xl"><LocaleLink href="/library" className="font-semibold underline underline-offset-4">{language === "en" ? "Browse the medical library" : "Consultar la biblioteca médica"} →</LocaleLink></div>
+        <div className="mx-auto mt-5 flex max-w-7xl flex-wrap gap-5">
+          {language === "en" && <LocaleLink href="/library/how-to-prepare-for-an-emg" className="font-semibold underline underline-offset-4">How to prepare for an EMG →</LocaleLink>}
+          <LocaleLink href="/library" className="font-semibold underline underline-offset-4">{language === "en" ? "Browse the medical library" : "Consultar la biblioteca médica"} →</LocaleLink></div>
       </section>
 
       {/* What to Expect */}

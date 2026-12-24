@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "what-to-expect-during-an-emg",
+    "title": "What happens during an EMG visit?",
+    "seo": "What to expect during an EMG and nerve conduction study",
+    "description": "Learn how recording pads, brief pulses and a fine needle electrode are used during nerve testing and what to ask about your results.",
+    "alt": "A nerve testing monitor and two adhesive recording pads",
+    "paragraphs": [
+      "If your referral says “EMG/NCS,” you may be wondering why it lists two tests. Both look at electrical activity, but each answers a different question.",
+      "During a nerve conduction study, the clinician places small recording pads on the skin. Brief pulses stimulate a nerve. The response helps the clinician see how quickly a signal travels and how strong it is.",
+      "During needle electromyography (EMG), the clinician uses a fine needle electrode to record activity inside selected muscles. You may be asked to relax a muscle and then gently tighten it. The muscles examined depend on your symptoms and the question your clinician wants answered.",
+      "At the end, ask which clinician will discuss the results with you and when to expect that conversation."
+    ],
+    "sources": [
+      {
+        "url": "https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/",
+        "label": "MedlinePlus · EMG and nerve conduction"
+      },
+      {
+        "url": "https://health.ucdavis.edu/diagnosis/emg",
+        "label": "UC Davis Health · EMG"
+      }
+    ]
+  },
+  {
+    "slug": "does-an-emg-hurt",
+    "title": "Does an EMG hurt?",
+    "seo": "Does an EMG hurt? What nerve testing feels like",
+    "description": "Find out what the electrical pulses and needle portion of an EMG can feel like, how to ask for a break and what to expect after testing.",
+    "alt": "A conversation about taking a break during testing",
+    "paragraphs": [
+      "It can be uncomfortable. People describe different sensations during the two parts of the exam. If you are worried about pain or needles, say so before the test begins.",
+      "The pulses used for a nerve conduction study may feel like a quick tap or jolt and can make a muscle twitch. For the needle portion, you may feel a prick as the electrode enters the muscle. Some people feel an ache when they tighten the muscle.",
+      "You can ask the clinician to explain the next step or pause for a short break. Afterward, a small bruise or some muscle soreness is possible. Ask the care team what to expect and whom to contact if symptoms concern you."
+    ],
+    "sources": [
+      {
+        "url": "https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913",
+        "label": "Mayo Clinic · Electromyography"
+      },
+      {
+        "url": "https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/",
+        "label": "MedlinePlus · EMG and nerve conduction"
+      }
+    ]
+  },
+  {
+    "slug": "emg-after-spine-mri",
+    "title": "I already had a spine MRI. Why order an EMG?",
+    "seo": "Why have an EMG after a spine MRI?",
+    "description": "Learn how an EMG and nerve conduction study can add information to a spine MRI when your clinician evaluates arm symptoms.",
+    "alt": "An MRI scanner beside a monitor displaying an electrical signal",
+    "paragraphs": [
+      "A spine MRI creates detailed pictures of structures such as the discs, spinal cord and nerve roots. An EMG records electrical activity in muscles. A nerve conduction study measures how signals travel along selected nerves.",
+      "For example, a clinician evaluating arm symptoms may want to understand whether the findings point to a nerve root in the neck or a nerve farther down the arm. The history, examination, imaging and electrical tests can each contribute to that assessment.",
+      "If both tests have been recommended, a useful question for your clinician is “What do you hope to learn from the second test, and how might the result change the next step?”"
+    ],
+    "sources": [
+      {
+        "url": "https://www.radiologyinfo.org/en/info/spinemr",
+        "label": "RadiologyInfo · Spine MRI"
+      },
+      {
+        "url": "https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913",
+        "label": "Mayo Clinic · Electromyography"
+      },
+      {
+        "url": "https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/",
+        "label": "MedlinePlus · EMG and nerve conduction"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-prepare-for-an-emg",
+    "title": "Getting ready for nerve testing",
+    "seo": "How to prepare for an EMG and nerve conduction study",
+    "description": "Plan your EMG visit in Lincoln or Vacaville, including what to wear, skin preparation and questions to discuss before testing.",
+    "alt": "A loose short-sleeved shirt and a visit checklist",
+    "paragraphs": [
+      "Before your appointment, tell the testing team if you have a pacemaker or implanted defibrillator, take blood thinners or have a bleeding disorder. Ask about any special precautions. Check with your clinician before changing any medication.",
+      "On the day of testing, wash the skin and leave off lotions, creams and oils. Wear loose clothing so the area being examined is accessible. Check the appointment instructions for any additional preparation.",
+      "Confirm the office address before leaving. Nerve & Joint Institute has locations in Lincoln and Vacaville. If you are unsure where to go or what to bring, call (916) 741-0848."
+    ],
+    "sources": [
+      {
+        "url": "https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913",
+        "label": "Mayo Clinic · Electromyography"
+      },
+      {
+        "url": "https://health.ucdavis.edu/diagnosis/emg",
+        "label": "UC Davis Health · EMG"
+      }
+    ]
+  },
+  {
+    "slug": "carpal-tunnel-nerve-testing",
+    "title": "How does nerve testing help evaluate carpal tunnel syndrome?",
+    "seo": "EMG and nerve conduction tests for carpal tunnel syndrome",
+    "description": "Learn how symptoms in the fingers, a physical exam and nerve testing can help a clinician evaluate the median nerve at the wrist.",
+    "alt": "An open hand with a highlight at the wrist",
+    "paragraphs": [
+      "The median nerve passes through a narrow space at the wrist called the carpal tunnel. Pressure on this nerve can cause tingling or numbness, often in the thumb, index and middle fingers.",
+      "A clinician may ask which fingers are affected, whether symptoms wake you at night and whether you have noticed weakness. Those details help guide the examination.",
+      "When more information is needed, nerve conduction studies can help identify slowing of the median nerve across the wrist. A needle EMG may help assess muscle involvement or investigate another explanation for the symptoms. Your clinician considers the results together with your history and examination."
+    ],
+    "sources": [
+      {
+        "url": "https://orthoinfo.aaos.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+        "label": "AAOS · Carpal tunnel syndrome"
+      },
+      {
+        "url": "https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/",
+        "label": "MedlinePlus · EMG and nerve conduction"
+      }
+    ]
+  }
+]
