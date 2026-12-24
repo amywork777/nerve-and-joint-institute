@@ -6,7 +6,7 @@ import { faqs } from "@/lib/faqs";
 import type { TranslationKey } from "@/lib/translations";
 
 export default function ResourcesPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const steps = [
     { number: "01", titleKey: "resources.step1.title" as const, descKey: "resources.step1.desc" as const },
@@ -38,6 +38,7 @@ export default function ResourcesPage() {
             {t("resources.hero.subtitle")}
           </p>
         </div>
+        <div className="mx-auto mt-5 max-w-7xl"><LocaleLink href="/library" className="font-semibold underline underline-offset-4">{language === "en" ? "Browse the medical library" : "Consultar la biblioteca médica"} →</LocaleLink></div>
       </section>
 
       {/* What to Expect */}

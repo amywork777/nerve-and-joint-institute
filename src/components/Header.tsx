@@ -11,7 +11,8 @@ export default function Header() {
 
   const navLinks = [
     { href: "/about", label: t("nav.about") },
-    { href: "/about#conditions", label: t("nav.conditions") },
+    { href: "/library", label: language === "en" ? "Medical Library" : "Biblioteca médica" },
+    { href: "/referrals", label: language === "en" ? "Refer a Patient" : "Referir a un paciente" },
     { href: "/resources", label: t("nav.resources") },
     { href: "/contact", label: t("nav.contact") },
   ];
@@ -30,7 +31,7 @@ export default function Header() {
         </LocaleLink>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-5">
           {navLinks.map((link) => (
             <LocaleLink
               key={link.href}
@@ -59,7 +60,7 @@ export default function Header() {
         </nav>
 
         {/* Mobile: language toggle + hamburger */}
-        <div className="md:hidden flex items-center gap-3">
+        <div className="xl:hidden flex items-center gap-3">
           <Link
             href={alternate.href}
             hrefLang={alternate.language}
@@ -72,7 +73,7 @@ export default function Header() {
           <button
             className="flex flex-col gap-1.5"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-expanded={mobileOpen} aria-label={language === "en" ? "Toggle menu" : "Abrir o cerrar menú"}
           >
             <span
               className={`block h-0.5 w-6 bg-slate-700 transition-transform ${
@@ -95,7 +96,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <nav className="md:hidden border-t bg-white px-6 pb-4">
+        <nav className="xl:hidden border-t bg-white px-6 pb-4">
           {navLinks.map((link) => (
             <LocaleLink
               key={link.href}

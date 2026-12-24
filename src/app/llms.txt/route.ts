@@ -66,6 +66,8 @@ ${faqs.map((f) => `### ${en(f.qKey)}\n\n${en(f.aKey)}`).join("\n\n")}
 
 - [Home](${SITE_URL}/)
 - [About & Services](${SITE_URL}/about)
+- [Medical Library](${SITE_URL}/library)
+- [Refer a Patient](${SITE_URL}/referrals)
 - [Patient Resources & FAQs](${SITE_URL}/resources)
 - [Contact & Locations](${SITE_URL}/contact)
 

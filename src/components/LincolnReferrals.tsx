@@ -1,5 +1,6 @@
 "use client";
 
+import LocaleLink from "./LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { locations, cityStateZip, directionsUrl } from "@/lib/locations";
 import { practice } from "@/lib/site";
@@ -28,6 +29,7 @@ export default function LincolnReferrals() {
           ))}
         </div>
         <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm text-teal-dark">
+          <LocaleLink className="font-bold underline underline-offset-4" href="/referrals">{es ? "Referir a un paciente" : "Refer a patient"} →</LocaleLink>
           <strong>{es ? "Guías para referir a Lincoln (en inglés)" : "Lincoln referral guides"}</strong>
           <a className="underline underline-offset-4 hover:text-teal" href="/lincoln/Workers-comp.pdf">{es ? "Lesiones laborales" : "Workers’ compensation"} (PDF)</a>
           <a className="underline underline-offset-4 hover:text-teal" href="/lincoln/Personal-injury.pdf">{es ? "Lesiones personales" : "Personal injury"} (PDF)</a>

@@ -7,7 +7,7 @@ import { practice } from "@/lib/site";
 import type { TranslationKey } from "@/lib/translations";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <footer className="bg-slate-900 text-slate-300">
@@ -81,6 +81,8 @@ export default function Footer() {
                 {t("footer.conditions")}
               </LocaleLink>
             </li>
+            <li><LocaleLink href="/library">{language === "en" ? "Medical Library" : "Biblioteca médica"}</LocaleLink></li>
+            <li><LocaleLink href="/referrals">{language === "en" ? "Refer a Patient" : "Referir a un paciente"}</LocaleLink></li>
             <li>
               <LocaleLink
                 href="/resources"
